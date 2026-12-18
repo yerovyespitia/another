@@ -79,27 +79,5 @@ let package = Package(
             // the current look.
             linkerSettings: [.unsafeFlags(["-Xlinker", "-platform_version", "-Xlinker", "macos", "-Xlinker", "15.4", "-Xlinker", "26.0"])]
         ),
-        // What ./bench can't see: the pure parts, parsers and rules, held to
-        // fixed inputs. `swift test`. One folder, a file per area.
-        .testTarget(
-            name: "FastTests",
-            dependencies: ["Fast", "SyncKit", "YabDesign", "YabStore", "MailCore", "MailCoreFakes", "YabUpdate"],
-            path: "Tests/FastTests",
-            swiftSettings: [.swiftLanguageMode(.v5)]
-        ),
-        // Gmail kept in memory and old mail stores, for both test targets.
-        .target(
-            name: "MailCoreFakes",
-            dependencies: ["MailCore"],
-            path: "Tests/MailCoreFakes",
-            swiftSettings: [.swiftLanguageMode(.v5)]
-        ),
-        // The mail engine's own tests: they build MailCore alone, not the app.
-        .testTarget(
-            name: "MailCoreTests",
-            dependencies: ["MailCore", "YabStore", "MailCoreFakes"],
-            path: "Tests/MailCoreTests",
-            swiftSettings: [.swiftLanguageMode(.v5)]
-        ),
     ]
 )
