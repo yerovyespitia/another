@@ -196,13 +196,13 @@ struct ApprovalDetailMacTests {
     // MARK: - files
 
     @Test func aMailSearchSaysItsFirstLookAndTheTermsForTheChat() throws {
-        let permit = AgentPermit(kind: .mailRead, session: "searcher", detail: "Looks for \u{201C}Yab 0.32\u{201D}. Claude reads it.")
+        let permit = AgentPermit(kind: .mailRead, session: "searcher", detail: "Looks for \u{201C}Another 0.32\u{201D}. Claude reads it.")
         let key = ApprovalDetails.changeKey(session: "searcher", permit: permit)
-        ApprovalDetails.shared.searching[key] = "Looks for \u{201C}Yab 0.32\u{201D}\nClaude reads it."
+        ApprovalDetails.shared.searching[key] = "Looks for \u{201C}Another 0.32\u{201D}\nClaude reads it."
         defer { ApprovalDetails.shared.searching[key] = nil }
         let detail = ApprovalDetailBuilder.build(id: id, permit: permit, tab: nil).detail
         #expect(detail.verb == "Allow in This Chat")
-        #expect(detail.text == "Looks for \u{201C}Yab 0.32\u{201D}\nClaude reads it.")
+        #expect(detail.text == "Looks for \u{201C}Another 0.32\u{201D}\nClaude reads it.")
         try detail.validate(for: request())
     }
 
@@ -245,7 +245,7 @@ struct ApprovalDetailMacTests {
         let facts = try #require(try JSONSerialization.jsonObject(with: generic) as? [String: Any])
         let card = Wallet.card(id: cid, facts: facts)
         #expect(card.last4 == "0005" && card.brand == "American Express" && card.name == "Ann Lee")
-        #expect(card.month == 8 && card.year == 2029 && card.keepsCode && card.source == "Yab for iPhone")
+        #expect(card.month == 8 && card.year == 2029 && card.keepsCode && card.source == "Another for iPhone")
         let secret = try #require(fields["secret"]?.string.flatMap { seal.reveal($0, in: .init(collection: SyncCollection.card, id: cid)) })
         #expect(Wallet.secret(of: secret).number == "378282246310005" && Wallet.secret(of: secret).code == "1234")
         #expect(PaySheetModel.Card(card).title == "Amex •••• 0005")

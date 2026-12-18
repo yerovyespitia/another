@@ -1241,7 +1241,7 @@ final class Agents: ObservableObject {
             let tab = browser?.active.flatMap { $0.permit == nil && $0.handoff == nil ? $0 : nil }
                 ?? browser?.tabs.last(where: { $0.permit == nil && $0.handoff == nil })
             guard let tab else {
-                session.result = "No free tab in Yab to ask for Mac access."
+                session.result = "No free tab in Another to ask for Mac access."
                 finish(session, .failed)
                 return session
             }
@@ -1454,7 +1454,7 @@ final class Agents: ObservableObject {
             // phone should wait for someone to sign in on the Mac.
             guard Self.mayPromptForSignIn(session) else {
                 session.result = session.remoteTask != nil || session.fromPhone
-                    ? "\(session.planName) isn't signed in on your Mac. Open Yab on your Mac, sign in in Settings › AI, then send this again."
+                    ? "\(session.planName) isn't signed in on your Mac. Open Another on your Mac, sign in in Settings › AI, then send this again."
                     : "\(session.planName) isn't signed in. Sign in again in Settings › AI › Models."
                 finish(session, .failed)
                 return
@@ -2064,7 +2064,7 @@ final class Agents: ObservableObject {
         // The password managers sign_in goes through, and who unlocks each.
         let managers = PasswordManagers.Connections.shared.described
         if !session.textOnly, session.remoteTask == nil, !managers.isEmpty {
-            brief += "\n\nConnected password managers: \(managers). sign_in tries Yab's own login first, then their menus."
+            brief += "\n\nConnected password managers: \(managers). sign_in tries Another's own login first, then their menus."
         }
         // Out of sight, it works alone: no subagents, nobody to ask.
         if !session.textOnly, session.remoteTask == nil {
@@ -2257,7 +2257,7 @@ final class Agents: ObservableObject {
                     guard let self, let session, let process, session.providerRun == providerRun,
                           session.process === process, process.isRunning, session.state.live, !session.providerReady else { return }
                     session.result = AgentCopies.launchFailure(session.planName, binary: binary, env: env,
-                        reason: "didn't respond when Yab started its CLI. Try the CLI in Terminal, then try again.", diagnostic: session.stderr)
+                        reason: "didn't respond when Another started its CLI. Try the CLI in Terminal, then try again.", diagnostic: session.stderr)
                     self.finish(session, .failed)
                     Shell.end(process, grace: 1)
                 }
@@ -5571,9 +5571,9 @@ enum AgentCLI {
                         print("  · Needs you: \(needs)")
                         let choices = got["choices"] as? [String] ?? []
                         print("    " + (choices + ["or your own words"]).joined(separator: " · "))
-                        if person == "tty" { print("    answer here, or in Yab") }
+                        if person == "tty" { print("    answer here, or in Another") }
                     } else {
-                        print("  · Needs you in Yab: \(needs)")
+                        print("  · Needs you in Another: \(needs)")
                     }
                 }
                 // The terminal back after a while, the task still waiting in
@@ -5581,8 +5581,8 @@ enum AgentCLI {
                 // turn), and for a person too, on what only Yab can take, in
                 // case a terminal only looked like one (a PTY an agent runs).
                 if person != "tty" || kind != "pick", let since, Date().timeIntervalSince(since) > patience {
-                    print("\nStill waiting in Yab for: \(needs)")
-                    if person == "caller" { print("tell your user now: Yab waits for them to do this on their Mac. The task carries on there once they do.") }
+                    print("\nStill waiting in Another for: \(needs)")
+                    if person == "caller" { print("tell your user now: Another waits for them to do this on their Mac. The task carries on there once they do.") }
                     print("carry on: \(command) session resume \(session)")
                     exit(3)
                 }

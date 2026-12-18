@@ -456,21 +456,21 @@ final class MailCenter: ObservableObject {
         case nil:
             rest[account] = nil
         case MailTrouble.signedOut?:
-            trouble = engine.kind == .imap ? "\(serverName(account)) stopped accepting the password" : "Google stopped letting Yab in"
+            trouble = engine.kind == .imap ? "\(serverName(account)) stopped accepting the password" : "Google stopped letting Another in"
             out = true
         case MailTrouble.offline?:
             trouble = nil
         case MailTrouble.limited?:
             let length = min(900, max(120, (rest[account]?.length ?? 60) * 2))
             rest[account] = (Date().addingTimeInterval(length), length)
-            trouble = "Gmail asked Yab to slow down. Mail catches up in a few minutes."
+            trouble = "Gmail asked Another to slow down. Mail catches up in a few minutes."
         case let error?:
             if let server = error as? MailServerTrouble {
                 // An IMAP server's own trouble, in its words for a person.
-                trouble = "\(serverName(account)): \(server.words.prefix(1).lowercased() + server.words.dropFirst()). Yab asks again in a minute."
+                trouble = "\(serverName(account)): \(server.words.prefix(1).lowercased() + server.words.dropFirst()). Another asks again in a minute."
                 MailGmail.log.error("sync failed: \(server.hint, privacy: .public) \(server.said, privacy: .public)")
             } else {
-                trouble = "\(serverName(account)) didn’t answer. Yab asks again in a minute."
+                trouble = "\(serverName(account)) didn’t answer. Another asks again in a minute."
                 MailGmail.log.error("sync failed: \(MailGmail.said(error), privacy: .public)")
             }
         }
@@ -1199,7 +1199,7 @@ final class MailCenter: ObservableObject {
         case "landed": connecting = false; landed = account ?? accounts.first
         case "signedOut":
             guard let account = account ?? accounts.first else { return }
-            status[account] = Status(synced: status[account]?.synced, trouble: "Google stopped letting Yab in", signedOut: true)
+            status[account] = Status(synced: status[account]?.synced, trouble: "Google stopped letting Another in", signedOut: true)
         default: connecting = false; connectFailed = false; landed = nil
         }
     }

@@ -13,7 +13,7 @@ struct PDFSignTests {
         var p = Profile()
         p.name = "Serena Kirkwood"
         p.role = "Founder"
-        p.company = "Yab Labs"
+        p.company = "Another Labs"
         return p
     }()
 
@@ -46,7 +46,7 @@ struct PDFSignTests {
             NSAttributedString(string: words, attributes: [.font: font, .foregroundColor: NSColor.black]).draw(at: CGPoint(x: x, y: y))
         }
         text("Master Services Agreement", 72, 720, size: 18, bold: true)
-        text("Acme Inc. and Yab Labs", 72, 700)
+        text("Acme Inc. and Another Labs", 72, 700)
         text("IN WITNESS WHEREOF, the parties have signed this Agreement as of the date written below.", 72, 470)
         text("Name", 72, 432)
         text("Title", 72, 380)
@@ -138,8 +138,8 @@ struct PDFSignTests {
         #expect(hint("Phone number") == "+1 415 555 0100")
         #expect(hint("First name") == "Serena")
         #expect(hint("Last name") == "Kirkwood")
-        #expect(hint("Company") == "Yab Labs")
-        #expect(hint("Company name") == "Yab Labs")
+        #expect(hint("Company") == "Another Labs")
+        #expect(hint("Company name") == "Another Labs")
         #expect(hint("Date of birth") == nil)
         #expect(hint("Passport number") == nil)
         #expect(hint("Initials") == nil)
@@ -239,7 +239,7 @@ struct PDFSignTests {
         desk.pad.ink = { var ink = PenInk(); ink.begin(CGPoint(x: 20, y: 40), at: 0); for i in 1...30 { ink.add(CGPoint(x: 20 + Double(i) * 8, y: 40 + Double(i % 5) * 6), at: Double(i) * 0.01) }; return ink }()
         desk.finishSheet()
         #expect(!desk.sheet)
-        #expect(shelf.all().map(\.id) == ["Yab Signature 1"])
+        #expect(shelf.all().map(\.id) == ["Another Signature 1"])
         let box = desk.boxes[Self.index(desk, "Signature")]
         let stamp = desk.sign(on: 0, at: CGPoint(x: box.bounds.midX, y: box.bounds.midY))!
         #expect(box.bounds.insetBy(dx: -1, dy: -1).contains(stamp.bounds))
@@ -275,7 +275,7 @@ struct PDFSignTests {
     @Test func aTypedSignatureIsAPicture() {
         let png = Signature.picture(typing: "Serena Kirkwood", hand: SignatureInk.hands[0])
         #expect(png != nil)
-        let signature = Signature(id: "Yab Signature 1", png: png!)
+        let signature = Signature(id: "Another Signature 1", png: png!)
         #expect(signature.size.width > signature.size.height * 2)
         #expect(SignatureSheetModel.initials(of: "Serena Kirkwood") == "S.K.")
     }

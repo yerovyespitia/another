@@ -314,7 +314,7 @@ struct AgentTabCleanupTests {
         w.advance(300)
         #expect(!browser.tabs.contains { $0 === tab })
         let note = w.cleanup.closedNote(ref)
-        #expect(note?.hasPrefix("Yab closed tab “\(ref)”") == true)
+        #expect(note?.hasPrefix("Another closed tab “\(ref)”") == true)
         #expect(note?.contains("after 15 min without a call there") == true)
         #expect(note?.hasSuffix("open it again") == true)
         // A tab still open, and one nobody closed, are as before.

@@ -4,7 +4,7 @@ import Foundation
 /// A restart can report interruption; it cannot repeat an uncertain effect.
 public enum ChatCommand {
     public static let lifetime: TimeInterval = 12 * 3600
-    public static let invalid = "Yab couldn't read that chat request. Send the question again."
+    public static let invalid = "Another couldn't read that chat request. Send the question again."
     public static let interrupted = "The Mac was interrupted while taking this question. Its outcome is unknown. Check the chat before asking again."
 
     public enum Outcome: Equatable {

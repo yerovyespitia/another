@@ -197,7 +197,7 @@ public final class SyncClient: @unchecked Sendable {
                     self.registeredThisRun = true
                     connect()
                 case 409:
-                    wait("Update Yab on every device before syncing with Android.")
+                    wait("Update Another on every device before syncing with Android.")
                 case 403:
                     let body = data.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
                     state = .refused(body?["error"] as? String == "revoked" ? "This Mac was removed from Sync." : "This key is not the account's key.")

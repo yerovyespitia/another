@@ -11,7 +11,7 @@ final class ChatSubagentTests: XCTestCase {
         XCTAssertEqual(report.name, "Routines reference")
         XCTAssertEqual(report.id, "25d220")
         XCTAssertEqual(report.state, "done")
-        XCTAssertFalse(report.body.contains("(quiet)"), "Yab's words to the agent stay out of the card")
+        XCTAssertFalse(report.body.contains("(quiet)"), "Another's words to the agent stay out of the card")
         XCTAssertTrue(report.body.hasSuffix("No monthly syntax."))
         XCTAssertEqual(report.gist, "Scheduled tasks: Routines run on a schedule.")
     }

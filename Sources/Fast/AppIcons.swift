@@ -104,9 +104,9 @@ enum AppIconStyle: String, CaseIterable, Identifiable {
     /// What a locked one takes, in words under its name.
     @MainActor var takes: String? {
         guard !unlocked else { return nil }
-        if self == .charm { return "Comes with a best friend. Joined while you're both in Yab." }
-        if self == .arcade { return "For finishing Yab Wrapped." }
-        if self == .firstEdition { return "A thank-you for helping shape Yab." }
+        if self == .charm { return "Comes with a best friend. Joined while you're both in Another." }
+        if self == .arcade { return "For finishing Another Wrapped." }
+        if self == .firstEdition { return "A thank-you for helping shape Another." }
         if self == .surprise || PostReward.icons.contains(self) { return PostReward.shared.takes }
         guard let need = Invites.ladder.first(where: { $0.style == self })?.friends else { return nil }
         let have = Invites.shared.joined
@@ -292,7 +292,7 @@ struct AppIconPage: View {
                     if middle == .arcade {
                         // Played only when a moment is due, as ⌘T offers it.
                         if Wrapped.shared.due != nil {
-                            Button("Play Yab Wrapped…") { Wrapped.shared.show(in: Links.browser) }
+                            Button("Play Another Wrapped…") { Wrapped.shared.show(in: Links.browser) }
                                 .buttonStyle(.yab(.secondary, .regular))
                                 .padding(.top, 16)
                         }
@@ -374,9 +374,9 @@ struct AppIconPage: View {
         if middle.halloween { return middle.unlocked ? Halloween.note() : "Halloween is over. It leaves with it." }
         if let takes = middle.takes { return takes }
         if middle == .original { return "The only one macOS makes clear or tinted" }
-        if middle == .charm, let best = invites.best { return invites.bestHere ? "With \(best.name). You're both in Yab." : "With \(best.name). It changes by itself." }
-        if middle == .arcade { return "From Yab Wrapped." }
-        if middle == .firstEdition { return "For helping shape Yab. Yours to keep." }
+        if middle == .charm, let best = invites.best { return invites.bestHere ? "With \(best.name). You're both in Another." : "With \(best.name). It changes by itself." }
+        if middle == .arcade { return "From Another Wrapped." }
+        if middle == .firstEdition { return "For helping shape Another. Yours to keep." }
         if PostReward.icons.contains(middle) { return "From your post on X." }
         if Invites.ladder.contains(where: { $0.style == middle }) || middle == .charm { return "From your friends." }
         return " "
@@ -408,7 +408,7 @@ struct AppIconPage: View {
                                 .background(Color.white.opacity(0.94), in: Capsule())
                                 .padding(.bottom, 32)
                         } else if !style.unlocked, i == index {
-                            Label(style == .charm ? "Best friend" : style == .arcade ? "Yab Wrapped" : style == .surprise ? "Surprise" : "Locked", systemImage: "lock.fill")
+                            Label(style == .charm ? "Best friend" : style == .arcade ? "Another Wrapped" : style == .surprise ? "Surprise" : "Locked", systemImage: "lock.fill")
                                 .font(.system(size: 12.5, weight: .semibold))
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 6)

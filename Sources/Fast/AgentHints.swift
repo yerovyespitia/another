@@ -336,7 +336,7 @@ final class Hints: ObservableObject {
         }
         if !command {
             let names = [shell.claude.map { _ in "Claude Code" }, shell.codex.map { _ in "Codex" }].compactMap { $0 }
-            setup.append(Hint(id: "setup.cli", icon: .picture("terminal", site: nil), title: "Use Yab from \(names.joined(separator: " and "))",
+            setup.append(Hint(id: "setup.cli", icon: .picture("terminal", site: nil), title: "Use Another from \(names.joined(separator: " and "))",
                               detail: "Connect it in Settings, then ask it for anything on the web", setup: true))
         }
         // A run under way shows even where the offer was put away: its ×

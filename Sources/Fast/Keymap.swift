@@ -553,7 +553,7 @@ enum Shortcut {
         case tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8, tab9
         case space1, space2, space3, space4, space5, space6, space7, space8, space9
         case sendSpace1, sendSpace2, sendSpace3, sendSpace4, sendSpace5, sendSpace6, sendSpace7, sendSpace8, sendSpace9
-        case openAddress, copyAddress, pasteAndGo, pasteAndMatchStyle, bookmark, keepTab
+        case openAddress, copyAddress, pasteAndGo, pasteAndMatchStyle, bookmark, readingList, keepTab
         case folderWithTabs, newTabInFolder
         case copyMarkdownLink
         case sharePage
@@ -561,7 +561,7 @@ enum Shortcut {
         case translatePage
         case hide, zoomIn, zoomOut, actualSize, print, inspector, console, inspectElement
         case peekTab, peekSplit, peekClose
-        case sidebarTabs, column, closeChat, moveToProject, bookmarksBar, addressBar, extensions, history, downloads, bookmarks, passwords, settings
+        case sidebarTabs, column, closeChat, moveToProject, addressBar, extensions, history, downloads, bookmarks, passwords, settings
         case snippets
         case clipboard, emoji, autofill, chats, routines, boostStore, now, purchases
         case mail
@@ -743,6 +743,8 @@ enum Shortcut {
             // No key unless one is chosen: ⌘D keeps the tab, as in Arc, and
             // neither Arc nor Chrome has another key for a bookmark.
             Item(.bookmark, "Bookmark this page", "bookmarks the page", nil),
+            // Safari's ⇧⌘D is the address bar here: no key until one is chosen.
+            Item(.readingList, "Add the page to the Reading List", "adds the page to the Reading List", nil),
             // Tabs › Share Page…, the picker its menu item opens. No key
             // unless one is chosen: the reporter gave Arc's Share ⌃S
             // (register 2675), which no Yab default holds.
@@ -791,17 +793,13 @@ enum Shortcut {
             Item(.newSmallWindow, "Open a small window from any app", "opens a small window", k("n", [.option, .command])),
             // No key out of the box: every good pair is some app's already
             // (⌥Space ChatGPT's, ⌃Space the input source's).
-            Item(.showYab, "Bring Yab to the front from any app", "brings Yab to the front", nil),
+            Item(.showYab, "Bring Another to the front from any app", "brings Another to the front", nil),
             Item(.smallSpace, "Open a small window in another space", "opens another space", k("o", [.option, .command])),
             Item(.sidebarTabs, "Tabs in a sidebar", "puts the tabs in a sidebar", k("s", [.shift, .command])),
             Item(.column, "Show or hide the sidebar or the tab bar", "shows or hides the sidebar or the tab bar", k("s")),
             Item(.closeChat, "Show or hide the chat column", "shows or hides the chat", Hotkey("esc", .shift)),
             // Raycast's is ⌃⌘M, which is Mute Call here.
             Item(.moveToProject, "Move the chat in the column to a project", "moves the chat to a project", k("p", [.control, .command])),
-            // ⇧⌘B, as in a Chromium browser, Dia and Safari (feedback #160); ⌃⌘B, its
-            // key before, still answers (Shortcut.also). In a draft ⇧⌘B is
-            // Bcc: mail hears it first.
-            Item(.bookmarksBar, "Show or hide the bookmarks bar", "shows or hides the bookmarks bar", k("b", [.shift, .command])),
             // ⇧⌘D, Arc's View › Show Toolbar: the address row over the
             // page, the sidebar kept (feedback #323).
             Item(.addressBar, "Show or hide the address bar", "shows or hides the address bar", k("d", [.shift, .command])),
@@ -824,7 +822,7 @@ enum Shortcut {
             Item(.settings, "Settings", "opens Settings", k(",")),
             // Chrome's Help › Report an Issue… key, and in every place of
             // Yab's: a page, the field, the chat, Settings (feedback #385).
-            Item(.sendFeedback, "Send feedback, from anywhere in Yab", "opens Send Feedback", k("i", [.option, .shift])),
+            Item(.sendFeedback, "Send feedback, from anywhere in Another", "opens Send Feedback", k("i", [.option, .shift])),
             Item(.nextSpace, "Next space", "goes to the next space", k("→", [.control, .command])),
             Item(.previousSpace, "Previous space", "goes to the previous space", k("←", [.control, .command])),
         ] + (1...9).map { n in Item(numbered("space", n)!, "Go to space \(n)", "goes to space \(n)", Hotkey(String(n), .control)) }
@@ -1044,10 +1042,8 @@ enum Shortcut {
     /// A second key an action answers to unless its key was taken away
     /// on purpose, and while nothing else was given this one (`Keymap.alias`):
     /// F12 for the inspector, as in a Chromium browser, the page having it first, as
-    /// Chrome gives it (github.dev and web IDEs go to a definition on F12);
-    /// ⌃⌘B for the bookmarks bar, its key until ⇧⌘B took over (feedback
-    /// #160), so the hands that learned it keep it.
-    static let also: [Hotkey: Action] = [Hotkey("f12", []): .inspector, Hotkey("b", [.control, .command]): .bookmarksBar]
+    /// Chrome gives it (github.dev and web IDEs go to a definition on F12).
+    static let also: [Hotkey: Action] = [Hotkey("f12", []): .inspector]
 
     /// The same for the field's own keys, heard where the field asks
     /// (Keymap.matches): ⇧⌦, fn⇧⌫ on a laptop, is Chrome's key for a
@@ -1060,7 +1056,7 @@ enum Shortcut {
     private static let fixedTitles: [Action: String] = [
         .newWindow: "New Window", .blankWindow: "Blank Window", .closeWindow: "Close Window", .newTab: "New Tab", .privateTab: "New Private Window", .closeTab: "Close Tab", .reopen: "Reopen Closed Tab",
         .nextTab: "Next Tab", .previousTab: "Previous Tab", .duplicate: "Duplicate Tab", .mute: "Mute Tab",
-        .openAddress: "Open Address…", .copyAddress: "Copy URL", .copyMarkdownLink: "Copy Markdown Link", .sharePage: "Share Page\u{2026}", .pasteAndGo: "Paste and Go", .pasteAndMatchStyle: "Paste and Match Style", .keepTab: "Keep Tab", .folderWithTabs: "New Folder with Tabs", .newTabInFolder: "New Tab in Folder", .bookmark: "Add This Page",
+        .openAddress: "Open Address…", .copyAddress: "Copy URL", .copyMarkdownLink: "Copy Markdown Link", .sharePage: "Share Page\u{2026}", .pasteAndGo: "Paste and Go", .pasteAndMatchStyle: "Paste and Match Style", .keepTab: "Keep Tab", .folderWithTabs: "New Folder with Tabs", .newTabInFolder: "New Tab in Folder", .bookmark: "Add This Page", .readingList: "Add to Reading List",
         .back: "Back", .forward: "Forward", .reload: "Reload Page", .stopLoading: "Stop Loading", .hardReload: "Reload Without Cache",
         .find: "Find on Page…", .findNext: "Find Next", .findPrevious: "Find Previous", .reader: "Reading Mode", .translatePage: "Translate Page", .darkPage: "Dark Page",
         .float: "Float Video", .hide: "Hide Elements…", .zoomIn: "Zoom In",
@@ -1068,7 +1064,7 @@ enum Shortcut {
         .console: "JavaScript Console", .inspectElement: "Inspect Element", .devMode: "Developer Mode", .devSheet: "Errors and Network", .measure: "Measure", .jsonView: "Show JSON as Text", .capture: "Capture…",
         .peekTab: "Open Peek as Tab", .peekSplit: "Open Peek in Split View",
         .peekClose: "Close Peek",
-        .sidebarTabs: "Show Tabs in Sidebar", .column: "Hide Sidebar", .closeChat: "Hide Chat", .moveToProject: "Move to Project\u{2026}", .bookmarksBar: "Show Bookmarks Bar",
+        .sidebarTabs: "Show Tabs in Sidebar", .column: "Hide Sidebar", .closeChat: "Hide Chat", .moveToProject: "Move to Project\u{2026}",
         .addressBar: "Show Address Bar", .extensions: "Site Controls", .history: "Search History",
         .downloads: "Search Downloads", .bookmarks: "Show Bookmarks", .passwords: "Passwords", .settings: "Settings…", .mail: "Mail",
         .agentStop: "Stop Agent",
@@ -1133,7 +1129,7 @@ enum Shortcut {
     @MainActor static var menuHeld: [String: Hotkey] {
         let appMenu = NSApp?.mainMenu?.items.first?.submenu
         let hide = appMenu?.items.first { $0.action == #selector(NSApplication.hide(_:)) }?.title
-            ?? "Hide " + (Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "Yab")
+            ?? "Hide " + (Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "Another")
         return [hide: k("h")]
     }
 

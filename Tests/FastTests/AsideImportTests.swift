@@ -13,18 +13,18 @@ struct AsideImportTests {
         try fixture.write("secret.md", Data("not memory".utf8))
         try FileManager.default.createSymbolicLink(at: fixture.root.appendingPathComponent("users/account/memory/outside.md"), withDestinationURL: fixture.root.appendingPathComponent("secret.md"))
         let folder = fixture.root.appendingPathComponent("target")
-        try fixture.write("target/USER.md", Data("Existing Yab user".utf8))
+        try fixture.write("target/USER.md", Data("Existing Another user".utf8))
         let found = AsideImport.read(in: fixture.root.appendingPathComponent("users"))
         #expect(found.notes.count == 2)
         #expect(found.notes.allSatisfy { $0.path.hasPrefix("users/aside-") || $0.path.hasPrefix("projects/aside-") })
         #expect(AsideImport.take(found.notes, into: folder).added == 2)
         #expect(AsideImport.take(found.notes, into: folder).added == 0)
-        #expect(try String(contentsOf: folder.appendingPathComponent("USER.md"), encoding: .utf8) == "Existing Yab user")
+        #expect(try String(contentsOf: folder.appendingPathComponent("USER.md"), encoding: .utf8) == "Existing Another user")
         let note = try #require(found.notes.first)
-        try Data("Edited in Yab".utf8).write(to: folder.appendingPathComponent(note.path))
+        try Data("Edited in Another".utf8).write(to: folder.appendingPathComponent(note.path))
         #expect(AsideImport.take([note], into: folder).added == 1)
         #expect(AsideImport.take([note], into: folder).added == 0)
-        #expect(try String(contentsOf: folder.appendingPathComponent(note.path), encoding: .utf8) == "Edited in Yab")
+        #expect(try String(contentsOf: folder.appendingPathComponent(note.path), encoding: .utf8) == "Edited in Another")
     }
 
     @Test func sizeAndPathLimitsAreReportedWithoutTruncatingNotes() throws {
@@ -94,6 +94,6 @@ struct AsideImportTests {
         #expect(notes.count == 1)
         #expect(notes[0].text.contains("FREQ=MONTHLY;BYMONTHDAY=5"))
         #expect(notes[0].text.contains("America/Los_Angeles"))
-        #expect(notes[0].text.contains("not scheduled in Yab"))
+        #expect(notes[0].text.contains("not scheduled in Another"))
     }
 }

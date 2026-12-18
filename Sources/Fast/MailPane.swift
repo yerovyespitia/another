@@ -2815,8 +2815,8 @@ private struct MailSignatureLines: View {
             // A picture by cid:, whose bytes Gmail gives a signature no way
             // to fetch: said, not drawn as a hole.
             if unshown > 0 {
-                Text(unshown == 1 ? "A picture in it isn’t shown: Gmail keeps it where Yab can’t fetch it."
-                     : "\(unshown) pictures in it aren’t shown: Gmail keeps them where Yab can’t fetch them.")
+                Text(unshown == 1 ? "A picture in it isn’t shown: Gmail keeps it where Another can’t fetch it."
+                     : "\(unshown) pictures in it aren’t shown: Gmail keeps them where Another can’t fetch them.")
                     .font(.system(size: 12))
                     .foregroundStyle(Palette.faint)
             }

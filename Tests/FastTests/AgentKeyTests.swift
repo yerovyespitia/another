@@ -145,7 +145,7 @@ struct AgentKeyTests {
         #expect(AgentsIntro.words(flow: nil, trouble: bad, keyFor: "claude", keyBlank: false).button == "Try Again")
         #expect(AgentsIntro.words(flow: .preparing(["claude"]), keyFor: "claude").detail == "Checking the key with Anthropic…")
         #expect(AgentsIntro.words(flow: .preparing(["codex"]), keyFor: "codex").detail == "Checking the key with OpenAI…")
-        #expect(AgentsIntro.words(flow: .finishing(["claude"]), keyFor: "claude").detail == "Key taken. Adding Yab's skill and tools…")
+        #expect(AgentsIntro.words(flow: .finishing(["claude"]), keyFor: "claude").detail == "Key taken. Adding Another's skill and tools…")
         // No key: the plan's words, as before.
         #expect(AgentsIntro.words(flow: .preparing(["claude"])).detail == "Checking it on this Mac…")
         for words in [AgentKey.hint("claude"), AgentKey.refused("codex"), AgentKey.unreachable("claude"), open.detail] {

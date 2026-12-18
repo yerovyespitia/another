@@ -23,7 +23,7 @@ extension NativeAppleModelTests {
 
             #expect(!FormModel.ready)
             #expect(!MailSense.ready)
-            #expect(FormModel.why == "Apple Intelligence is disabled in Yab")
+            #expect(FormModel.why == "Apple Intelligence is disabled in Another")
             #expect(await FormModel.Asker().ask("Fixture label") == "none")
             #expect(await ShortNames.model("Fixture title") == nil)
             #expect(await ChatTitles.model("Fixture question") == nil)

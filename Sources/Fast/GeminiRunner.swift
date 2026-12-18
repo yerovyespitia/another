@@ -35,11 +35,11 @@ enum GeminiSupport {
     open uses an agent tab even when the same URL or domain is already open. Inspect or work in an existing user tab only when the user explicitly refers to it or gives it as the task's target; do not search their tabs by domain to choose where to work. Read an explicitly given user tab with text or snapshot. Never call eval in that tab; eval is only for tabs this session opened and owns. For eval the required arguments are tab and js, never expr or code. Never close a user's tab.
     For a button, use snapshot, then click with both tab and ref, then read the changed page with text. If snapshot says e1 button, the click tool's arguments are {"tab":"the returned tab id","ref":"e1"}. Put these arguments inside call_mcp_tool's Arguments field; never call click with empty Arguments {}, an element index, element_id or a native browser tool's parameter names. open requires url; snapshot and text require tab. To go to another page in a tab you opened, call navigate with Arguments {"tab":"the tab id","url":"https://..."}: tab and url go inside Arguments, next to nothing else; if a call is refused for its arguments, fix them and call the same tool again rather than opening a new tab. Keep few tabs: close each with close once you have read what you need from it. Native browser tools, shell, files, other MCP servers and subagents remain unavailable. A denied call is not permission to bypass these rules.
     """
-    nonisolated static let noTools = "Gemini can answer and chat in Yab, but it can't use Yab's tools yet."
+    nonisolated static let noTools = "Gemini can answer and chat in Another, but it can't use Another's tools yet."
     nonisolated static let fromPhone = "Gemini isn't available for chats and tasks from iPhone yet."
     nonisolated static let notSetUp = "Gemini isn't set up on this Mac. Set it up in Settings › AI › Models."
     /// Asked for this Mac's files and terminal: Gemini keeps to the browser.
-    nonisolated static let noMac = "Gemini works in Yab through its browser tools, not this Mac's files and terminal. "
+    nonisolated static let noMac = "Gemini works in Another through its browser tools, not this Mac's files and terminal. "
         + "For a task that needs them, ask Claude, ChatGPT or Cursor."
 
     /// Why a session can't start on `cli`, or nil. An explicit provider
@@ -52,7 +52,7 @@ enum GeminiSupport {
         case "gemini":
             if !textOnly && !tools { return remote ? fromPhone : noTools }
             return nil
-        default: return "Yab cannot start the requested agent: \(cli)."
+        default: return "Another cannot start the requested agent: \(cli)."
         }
     }
 
@@ -142,23 +142,23 @@ enum GeminiSupport {
         let canonical = profile.deletingLastPathComponent().resolvingSymlinksInPath().appendingPathComponent(profile.lastPathComponent)
         let library = canonical.appendingPathComponent("home/Library")
         guard library.resolvingSymlinksInPath().path == library.path else {
-            throw GeminiStream.Failure("Gemini's private home changed. Yab left it untouched and didn't start Gemini.")
+            throw GeminiStream.Failure("Gemini's private home changed. Another left it untouched and didn't start Gemini.")
         }
         let link = library.appendingPathComponent("Keychains")
         let target = URL(fileURLWithPath: loginHome).appendingPathComponent("Library/Keychains").resolvingSymlinksInPath()
         guard fm.fileExists(atPath: target.path) else {
-            throw GeminiStream.Failure("Yab couldn't find this Mac's login keychain folder. Gemini didn't start.")
+            throw GeminiStream.Failure("Another couldn't find this Mac's login keychain folder. Gemini didn't start.")
         }
         try fm.createDirectory(at: library, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
         if let kept = try? fm.destinationOfSymbolicLink(atPath: link.path) {
-            guard kept == target.path else { throw GeminiStream.Failure("Gemini's keychain link changed. Yab left it untouched and didn't start Gemini.") }
+            guard kept == target.path else { throw GeminiStream.Failure("Gemini's keychain link changed. Another left it untouched and didn't start Gemini.") }
         } else if fm.fileExists(atPath: link.path) {
-            throw GeminiStream.Failure("Gemini's private profile contains a separate keychain folder. Yab left it untouched. Contact support before signing in.")
+            throw GeminiStream.Failure("Gemini's private profile contains a separate keychain folder. Another left it untouched. Contact support before signing in.")
         } else {
             try fm.createSymbolicLink(atPath: link.path, withDestinationPath: target.path)
         }
         guard link.resolvingSymlinksInPath().path == target.path else {
-            throw GeminiStream.Failure("Yab couldn't use this Mac's login keychain folder. Gemini didn't start.")
+            throw GeminiStream.Failure("Another couldn't use this Mac's login keychain folder. Gemini didn't start.")
         }
     }
 
@@ -397,7 +397,7 @@ struct GeminiStream {
         let denials = text.split(separator: "\n").map(String.init).filter(Self.denial)
         let names = deniedNativeSteps.compactMap { steps[$0]?.name }
         return !denials.isEmpty && !names.isEmpty && denials.allSatisfy { line in
-            line.contains("Yab gives Gemini only its own browser tools") || names.contains { line.contains($0) }
+            line.contains("Another gives Gemini only its own browser tools") || names.contains { line.contains($0) }
         }
     }
 
@@ -458,17 +458,17 @@ struct GeminiStream {
                         let error = tool["error"] as? [String: Any] ?? [:]
                         let detail = [error["type"] as? String, error["message"] as? String, tool["output"] as? String]
                             .compactMap { $0 }.joined(separator: " ")
-                        let denied = Self.denial(detail) || detail.contains("Yab gives Gemini only its own browser tools")
+                        let denied = Self.denial(detail) || detail.contains("Another gives Gemini only its own browser tools")
                         if state == "ACTIVE" || denied {
                             item.name = called
-                            item.text = "Yab blocked this built-in tool. Use Yab's browser tools instead."
+                            item.text = "Another blocked this built-in tool. Use Another's browser tools instead."
                             item.state = state == "ACTIVE" ? .running : .failed
                             steps[index] = item
                             if denied { deniedNativeSteps.insert(index) }
                             return [.step(item)]
                         }
                     }
-                    return fail("Gemini tried a tool Yab didn't give it (\(GeminiSupport.shownName(called, arguments: known))), so Yab stopped it.")
+                    return fail("Gemini tried a tool Another didn't give it (\(GeminiSupport.shownName(called, arguments: known))), so Another stopped it.")
                 }
                 if called == GeminiSupport.dispatcher, let parameters { dispatched[index] = parameters }
                 item.name = GeminiSupport.shownName(called, arguments: known)
@@ -676,7 +676,7 @@ final class GeminiRunner {
             if let mcpArgs {
                 guard GeminiSupport.toolsProven else { throw GeminiStream.Failure(GeminiSupport.noTools) }
                 guard mcpArgs.contains("--session"), mcpArgs.contains("--socket") else {
-                    throw GeminiStream.Failure("Gemini's Yab tools must belong to its session.")
+                    throw GeminiStream.Failure("Gemini's Another tools must belong to its session.")
                 }
             }
             let fm = FileManager.default
@@ -695,7 +695,7 @@ final class GeminiRunner {
             try GeminiSupport.prepareKeychain(profile: profile,
                 loginHome: environment["HOME"] ?? ProcessInfo.processInfo.environment["HOME"] ?? NSHomeDirectory())
             guard cwd.resolvingSymlinksInPath().path == cwd.path else {
-                throw GeminiStream.Failure("Gemini's workspace isn't Yab's, so it didn't start.")
+                throw GeminiStream.Failure("Gemini's workspace isn't Another's, so it didn't start.")
             }
             // The workspace holds only what Yab put there: nothing for a run
             // with no tools, this session's server and agent for a task. A
@@ -706,7 +706,7 @@ final class GeminiRunner {
                 let allowed = Set(ours.map(\.path) + (ours.isEmpty ? [] : [".agents/agents"]))
                 let found = (fm.enumerator(atPath: agents.path)?.allObjects as? [String] ?? []).map { ".agents/" + $0 }
                 if found.contains(where: { !allowed.contains($0) }) {
-                    throw GeminiStream.Failure("Gemini's workspace changed, so Yab didn't carry on this chat.")
+                    throw GeminiStream.Failure("Gemini's workspace changed, so Another didn't carry on this chat.")
                 }
             }
             if !ours.isEmpty {
@@ -714,13 +714,13 @@ final class GeminiRunner {
             }
             let settingsFile = home.appendingPathComponent(Self.settingsPath)
             guard settingsFile.resolvingSymlinksInPath().path == settingsFile.path else {
-                throw GeminiStream.Failure("Gemini's settings in Yab's profile aren't Yab's, so it didn't start.")
+                throw GeminiStream.Failure("Gemini's settings in Another's profile aren't Another's, so it didn't start.")
             }
             let settings = fm.fileExists(atPath: settingsFile.path) ? try Data(contentsOf: settingsFile) : nil
             if let settings, Self.settingsObject(settings) == nil {
                 let backup = settingsFile.appendingPathExtension("bak")
                 guard backup.resolvingSymlinksInPath().path == backup.path else {
-                    throw GeminiStream.Failure("Gemini's settings in Yab's profile aren't Yab's, so it didn't start.")
+                    throw GeminiStream.Failure("Gemini's settings in Another's profile aren't Another's, so it didn't start.")
                 }
                 try settings.write(to: backup, options: .atomic)
             }
@@ -731,7 +731,7 @@ final class GeminiRunner {
                         try data.write(to: file, options: .atomic)
                     }
                     guard file.resolvingSymlinksInPath().path == file.path, try Data(contentsOf: file) == data else {
-                        throw GeminiStream.Failure("Gemini's settings in Yab's profile aren't Yab's, so it didn't start.")
+                        throw GeminiStream.Failure("Gemini's settings in Another's profile aren't Another's, so it didn't start.")
                     }
                 }
             }

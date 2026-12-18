@@ -402,7 +402,7 @@ struct ExtensionImportHoldTests {
         configuration.preferences.inactiveSchedulingPolicy = .none
         configuration.userContentController.add(watcher, name: "yabPopupCloseTest")
         let script = ExtensionShims.script
-        let start = try #require(script.range(of: "  // The page's window.close(), which Yab carries"))
+        let start = try #require(script.range(of: "  // The page's window.close(), which Another carries"))
         let end = try #require(script.range(of: "  const runtime = chrome.runtime;", range: start.upperBound..<script.endIndex))
         if shim {
             configuration.userContentController.addUserScript(WKUserScript(

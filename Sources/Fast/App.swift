@@ -18,7 +18,7 @@ struct YabApp: App {
     @NSApplicationDelegateAdaptor(Links.self) private var links
 
     var body: some Scene {
-        Window("Yab", id: "browser") {
+        Window("Another", id: "browser") {
             ContentView(browser: browser)
                 .windowFloor(browser)
         }
@@ -197,7 +197,6 @@ private struct ViewItems: View {
                 get: { selected.prefs.fullURL }, set: { selected.prefs.fullURL = $0 }
             ))
             .disabled(!selected.prefs.addressBar)
-            BookmarksBarMenu(browser: selected)
         }
         Menu("Split") {
             SplitMenuCommands(browser: selected)
@@ -391,6 +390,9 @@ private struct BookmarksItems: View {
         }
             .shortcut(.bookmark)
             .disabled(selected.menuBlank)
+        Button("Add to Reading List") { selected.addToReadingList() }
+            .shortcut(.readingList)
+            .disabled(selected.menuBlank)
         Button("Show Bookmarks") { selected.showBookmarks() }
             .shortcut(.bookmarks)
         // The bookmarks themselves follow, put in by AppKit as the
@@ -476,7 +478,7 @@ private struct SettingsItems: View {
         Button("Settings…") { selected.tuning = true }
             .shortcut(.settings)
         Divider()
-        Button("Make Yab Default Browser…") {
+        Button("Make Another Default Browser…") {
             Links.becomeDefault { worked in
                 if !worked { selected.announce("macOS kept your old browser", mark: "safari") }
             }
@@ -495,7 +497,7 @@ private struct HelpItems: View {
     @ObservedObject var windows: BrowserWindows
 
     var body: some View {
-        Button("Yab Manual") { Command.manual.run(in: selected) }
+        Button("Another Manual") { Command.manual.run(in: selected) }
         Button("Welcome…") {
             selected.welcoming = true
             LaunchArrival.shared.replay(selected)
@@ -1094,6 +1096,7 @@ struct ContentView: View {
                                 // is Escape: back to that space.
                                 Page(tab: under, corner: corner)
                                     .overlay { if !browser.spaceVisiting { scrim(corner: corner) } }
+                                    .overlay { startPage(corner: corner) }
                             } else if carded {
                                 // Nothing to show, or a space with nothing
                                 // in it: the page's card kept empty, as Arc
@@ -1109,11 +1112,13 @@ struct ContentView: View {
                                     // A click on it is still Escape: back
                                     // to the space you came from.
                                     .overlay { scrim(corner: corner) }
+                                    .overlay { startPage(corner: corner) }
                             } else {
                                 // Nor a backdrop to show: the room a page
                                 // takes, in the page's own ground.
                                 Palette.ground
                                     .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
+                                    .overlay { startPage(corner: corner) }
                             }
                         }
                     }
@@ -1368,6 +1373,8 @@ struct ContentView: View {
         }
         // ⌘L's field is the front half's: a click on it puts the field away.
         .overlay { if front { scrim(corner: corner) } }
+        // ⌘T's start page over the page in front (StartPage.swift).
+        .overlay { if front { startPage(corner: corner) } }
         // A page taking its time (LoadBar): in the room over the card, as
         // Arc has it, or with no room there, just inside its top on a plate.
         .overlay(alignment: .top) { loadPill(tab) }
@@ -1610,6 +1617,15 @@ struct ContentView: View {
         }
     }
 
+    /// Favorites and the Reading List, as Safari's start page, under ⌘T's
+    /// field and in a window with nothing in front (StartPage.swift).
+    @ViewBuilder
+    private func startPage(corner: CGFloat) -> some View {
+        if browser.startPageShown {
+            StartPage(browser: browser, corner: corner)
+        }
+    }
+
     /// The address field: raised over a page by ⌘L or ⌘T, and standing on
     /// its own whenever no tab is in front.
     @ViewBuilder
@@ -1641,6 +1657,13 @@ struct ContentView: View {
     /// centers in the room the column leaves it (#1008), where the
     /// window's middle stood the box over the chat's own field.
     private func fieldRoom(in width: CGFloat) -> (CGFloat, CGFloat) {
+        // On the start page the field stands over the page's card, as
+        // Safari's in its toolbar, not over the window's middle.
+        if browser.startPageShown, !browser.chatOpen, width > 0 {
+            let side = browser.flank == .left ? browser.sideShown : 0
+            let far = browser.flank == .left ? 0 : browser.sideShown
+            return (side + margins.leading, far + margins.trailing)
+        }
         guard browser.splitShown, let id = browser.activeID, let half = browser.splitBook.frames[id], width > 0 else {
             guard browser.chatOpen, browser.active == nil, width > 0 else { return (0, 0) }
             let room = ChatRoom.room(DevRoom.Rim(card: laid), width: chatShown)
@@ -3115,6 +3138,7 @@ struct ContentView: View {
             guard browser.chosen.contains(where: \.keepable) else { return false }
             browser.newFolder(picked: browser.chosen)
         case .bookmark: browser.several ? browser.keep(browser.chosen) : browser.bookmarkCurrent()
+        case .readingList: browser.addToReadingList()
         case .back: browser.back(byKey: true)
         case .forward: browser.forward(byKey: true)
         case .reload: browser.reload()
@@ -3191,7 +3215,6 @@ struct ContentView: View {
                 if browser.prefs.sidebar, event.isARepeat { return true }
                 browser.toggleColumn()
             }
-        case .bookmarksBar: browser.toggleBookmarkBar()
         case .addressBar: browser.prefs.addressBar.toggle()
         case .extensions: browser.toggleExtensions()
         // Straight into the box's place; the same key in it, its page.

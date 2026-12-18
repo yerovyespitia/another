@@ -253,14 +253,14 @@ struct AgentCarryTests {
         let desktop = usual.appendingPathComponent(day).appendingPathComponent(rollout)
         try manager.createDirectory(at: desktop.deletingLastPathComponent(), withIntermediateDirectories: true)
         try Data("desktop\n".utf8).write(to: desktop)
-        try Data("private Yab continuation\n".utf8).write(to: local)
+        try Data("private Another continuation\n".utf8).write(to: local)
         #expect(carry(managed, usual) == .missing)
         #expect(carry(store, old) == .missing)
         #expect(try String(contentsOf: desktop, encoding: .utf8) == "desktop\n")
         #expect(try String(contentsOf: original, encoding: .utf8) == "archived\n")
         try Data("a newer and much longer desktop continuation\n".utf8).write(to: desktop)
         #expect(carry(usual, managed) == .present)
-        #expect(try String(contentsOf: local, encoding: .utf8) == "private Yab continuation\n")
+        #expect(try String(contentsOf: local, encoding: .utf8) == "private Another continuation\n")
         #expect(carry(usual, old) == .shared)
     }
 

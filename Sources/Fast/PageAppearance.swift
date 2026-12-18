@@ -32,7 +32,7 @@ struct PageFonts: Codable, Equatable {
     /// emoji. Named directly, it also has ©, ®, ™, arrows, ‼ and the digits,
     /// so a chosen face without them drew them as color pictures; outside
     /// this range they fall to the generic face as text, as in the system browser.
-    static let emojiFamily = "Yab Emoji"
+    static let emojiFamily = "Another Emoji"
 
     /// Characters drawn as emoji by default (Emoji_Presentation), the joiner,
     /// keycap, presentation selector and tag pieces of sequences, and the

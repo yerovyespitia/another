@@ -11,10 +11,10 @@ public enum OpenOnMac {
         case invalid, unsupported, interrupted, unavailable
         public var errorDescription: String? {
             switch self {
-            case .invalid: return "Yab couldn't open that link."
-            case .unsupported: return "Update Yab on your Mac to open this link."
+            case .invalid: return "Another couldn't open that link."
+            case .unsupported: return "Update Another on your Mac to open this link."
             case .interrupted: return "This request was interrupted. Send the link again to open it."
-            case .unavailable: return "Open Yab on your Mac and send the link again."
+            case .unavailable: return "Open Another on your Mac and send the link again."
             }
         }
     }

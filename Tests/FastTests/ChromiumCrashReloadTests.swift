@@ -48,7 +48,7 @@ struct ChromiumCrashReloadTests {
             browser.page(page, ended: reason)
             #expect(!browser.stuck.ends.gathering, "Chrome owns its crash screen; do not enqueue a WebKit reload")
             #expect(!tab.stale, "Selecting a crashed Chrome tab must not reload it")
-            #expect(tab.failure == nil, "Do not cover the native sad tab with Yab's crash card")
+            #expect(tab.failure == nil, "Do not cover the native sad tab with Another's crash card")
         }
     }
 

@@ -11,7 +11,7 @@ import Testing
 @MainActor
 @Suite(.serialized)
 struct ArcImportSpaceTests {
-    static let source = Chromium.Source(name: "Arc", folder: "Yab missing import fixture", service: "", account: "", bundle: TabImport.arc)
+    static let source = Chromium.Source(name: "Arc", folder: "Another missing import fixture", service: "", account: "", bundle: TabImport.arc)
 
     /// UNIVERSE: 12 favorites of its profile and 59 tabs in its pinned
     /// half, in folders three deep and a split; "Home" a small space of

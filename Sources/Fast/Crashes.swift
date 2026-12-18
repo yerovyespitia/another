@@ -179,7 +179,7 @@ enum Crashes {
     static func ask(using questions: Questions? = nil) async -> Bool {
         await (questions ?? .shared).ask(Question(
             title: "Share saved crash reports?",
-            detail: "macOS saved crash reports from an earlier Yab session. They include what crashed and why, and the versions of Yab and macOS, never pages or anything you typed. Sharing them helps fix problems. You can turn on automatic sending in Settings › About.",
+            detail: "macOS saved crash reports from an earlier Another session. They include what crashed and why, and the versions of Another and macOS, never pages or anything you typed. Sharing them helps fix problems. You can turn on automatic sending in Settings › About.",
             icon: NSApp.applicationIconImage, ownIcon: true, yes: "Send", no: "Don’t Send"
         ))
     }

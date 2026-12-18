@@ -40,7 +40,7 @@ struct ArcTodayEveryWindowTests {
         let page = URL(string: "https://arc-today-\(UUID().uuidString.prefix(8).lowercased()).test/")!
         let place = TabImport.Place(id: "\(name):today-\(UUID().uuidString)", name: "Today test", profile: "Default", shared: true,
                                     pinned: [], kept: [TabImport.Entry(url: page, title: "Kept")], open: [])
-        let source = Chromium.Source(name: name, folder: "Yab missing import fixture", service: "", account: "", bundle: bundle)
+        let source = Chromium.Source(name: name, folder: "Another missing import fixture", service: "", account: "", bundle: bundle)
         browser.bring([place], withOpen: true, asSpaces: false, signIns: false, from: source)
     }
 

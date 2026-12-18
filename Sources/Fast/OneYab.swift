@@ -27,7 +27,7 @@ enum OneYab {
                 let pid = n > 0 ? String(decoding: said[0..<n], as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines) : "?"
                 LaunchJournal.record("browser.lock-held", child: pid_t(pid))
                 if handOff(to: pid) { exit(0) }
-                FileHandle.standardError.write(Data("Yab is already running on these files (pid \(pid)).\n".utf8))
+                FileHandle.standardError.write(Data("Another is already running on these files (pid \(pid)).\n".utf8))
                 exit(1)
             }
             usleep(100_000)

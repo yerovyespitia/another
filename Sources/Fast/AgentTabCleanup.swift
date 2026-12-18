@@ -246,10 +246,10 @@ final class AgentTabCleanup {
         guard !ref.isEmpty, let gone = closed.last(where: { $0.id.uuidString.lowercased().hasPrefix(ref) }) else { return nil }
         let at = gone.url.map { ", at \($0.absoluteString)" } ?? ""
         guard let after = gone.after else {
-            return "Yab closed tab “\(ref)”\(at), when the subagent that opened it finished: open it again"
+            return "Another closed tab “\(ref)”\(at), when the subagent that opened it finished: open it again"
         }
         let wait = after >= 3600 ? "\(Int(after / 3600)) h" : "\(Int(after / 60)) min"
-        return "Yab closed tab “\(ref)”\(at), after \(wait) without a call there (Settings › Tabs › Close agent tabs): open it again"
+        return "Another closed tab “\(ref)”\(at), after \(wait) without a call there (Settings › Tabs › Close agent tabs): open it again"
     }
 
     private func blocked(_ tab: Tab, in browser: Browser) -> Bool {

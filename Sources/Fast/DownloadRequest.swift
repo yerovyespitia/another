@@ -97,7 +97,7 @@ enum DownloadRequest {
 
     nonisolated static func failure(_ response: URLResponse) -> Error? {
         guard let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) else { return nil }
-        return NSError(domain: "Yab.Download.HTTP", code: http.statusCode,
+        return NSError(domain: "Another.Download.HTTP", code: http.statusCode,
                        userInfo: [NSLocalizedDescriptionKey: "The server returned HTTP \(http.statusCode)",
                                   NSURLErrorFailingURLErrorKey: http.url as Any])
     }

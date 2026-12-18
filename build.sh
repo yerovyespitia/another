@@ -165,14 +165,14 @@ trap ran EXIT
 NAME="yab"
 if [ "$STEP" = "app" ]; then
   DISPLAY_NAME="yab Dev"
-  USER_DISPLAY_NAME="Yab Dev"
+  USER_DISPLAY_NAME="Another"
   BUNDLE_ID="dev.serafim.fast.dev"
   if [ "${YAB_LAUNCH_PREVIEW:-}" = 1 ]; then
     BUNDLE_ID="dev.serafim.fast.launcharrival.dev"
   fi
 else
   DISPLAY_NAME="yab"
-  USER_DISPLAY_NAME="Yab"
+  USER_DISPLAY_NAME="Another"
   BUNDLE_ID="dev.serafim.fast"
 fi
 APP="build/$DISPLAY_NAME.app"
@@ -606,7 +606,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>NSDockTilePlugIn</key><string>YabDockTile.docktileplugin</string>
   <key>LSMinimumSystemVersion</key><string>$MINIMUM</string>
   <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
-  <key>NSHumanReadableCopyright</key><string>© 2026 Serafim Korablev · Yab</string>
+  <key>NSHumanReadableCopyright</key><string>© 2026 Serafim Korablev · Another</string>
   <key>NSHighResolutionCapable</key><true/>
   <!-- Scriptable as Arc and Chrome are: windows, tabs, spaces
        (Resources/Yab.sdef, Scripting.swift). -->
@@ -658,28 +658,28 @@ cat > "$APP/Contents/Info.plist" <<PLIST
        still wants a sentence to put in its own prompt, and touching the APIs
        without one is a crash rather than a refusal. -->
   <key>NSAppleEventsUsageDescription</key>
-  <string>To send a message in Messages when you ask an agent to. Yab sends only what you asked for.</string>
+  <string>To send a message in Messages when you ask an agent to. Another sends only what you asked for.</string>
   <key>NSCameraUsageDescription</key>
-  <string>Websites you visit can ask to use your camera. Yab asks you first, every time, for each site.</string>
+  <string>Websites you visit can ask to use your camera. Another asks you first, every time, for each site.</string>
   <key>NSMicrophoneUsageDescription</key>
-  <string>Websites you visit can ask to use your microphone. Yab asks you first, every time, for each site.</string>
+  <string>Websites you visit can ask to use your microphone. Another asks you first, every time, for each site.</string>
   <!-- WebKit registers a .local name for a page's WebRTC connection, as X
        does on load, and macOS asks about the local network then. The name
        keeps this Mac's address from the page; the words say what it is. -->
   <key>NSLocalNetworkUsageDescription</key>
   <string>Some websites, like X and video calls, open live connections that can reach devices on your network.</string>
   <key>NSBluetoothAlwaysUsageDescription</key>
-  <string>Websites you visit can ask to connect to a Bluetooth device. Yab asks you first, for each site.</string>
+  <string>Websites you visit can ask to connect to a Bluetooth device. Another asks you first, for each site.</string>
   <key>NSLocationUsageDescription</key>
-  <string>Websites you visit can ask where you are. Yab asks you first, for each site.</string>
+  <string>Websites you visit can ask where you are. Another asks you first, for each site.</string>
   <key>NSLocationWhenInUseUsageDescription</key>
-  <string>Websites you visit can ask where you are. Yab asks you first, for each site.</string>
+  <string>Websites you visit can ask where you are. Another asks you first, for each site.</string>
   <key>NSCalendarsFullAccessUsageDescription</key>
   <string>To show and join your next meeting, and add an event when you choose Add to calendar. Nothing leaves this Mac.</string>
   <key>NSCalendarsUsageDescription</key>
   <string>To show and join your next meeting, and add an event when you choose Add to calendar. Nothing leaves this Mac.</string>
   <key>NSContactsUsageDescription</key>
-  <string>To fill in your own address from your card in Contacts, when you ask. Yab reads only your card, and nothing leaves this Mac.</string>
+  <string>To fill in your own address from your card in Contacts, when you ask. Another reads only your card, and nothing leaves this Mac.</string>
   <key>NSDownloadsFolderUsageDescription</key>
   <string>Files you download are saved to your Downloads folder, and an agent you ask can read files there.</string>
   <key>NSDocumentsFolderUsageDescription</key>
@@ -953,8 +953,8 @@ cat > "$LAUNCHER/Contents/Info.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>Open Yab</string>
-  <key>CFBundleDisplayName</key><string>Open Yab</string>
+  <key>CFBundleName</key><string>Open Another</string>
+  <key>CFBundleDisplayName</key><string>Open Another</string>
   <key>CFBundleExecutable</key><string>Open yab</string>
   <key>CFBundleIdentifier</key><string>dev.serafim.fast.installer</string>
   <key>CFBundlePackageType</key><string>APPL</string>

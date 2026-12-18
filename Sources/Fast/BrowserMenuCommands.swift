@@ -40,18 +40,6 @@ struct AppearanceMenu: View {
     }
 }
 
-struct BookmarksBarMenu: View {
-    @ObservedObject var browser: Browser
-
-    /// One switch, as Settings' Bookmarks bar and the menu's other bars.
-    var body: some View {
-        Toggle("Show Bookmarks Bar", isOn: Binding(
-            get: { browser.prefs.bookmarkBar == .always }, set: { _ in browser.toggleBookmarkBar() }
-        ))
-        .shortcut(.bookmarksBar)
-    }
-}
-
 struct NumberedTabsMenu: View {
     @ObservedObject var browser: Browser
 
@@ -67,7 +55,7 @@ struct NumberedTabsMenu: View {
         }
     }
 
-    private var available: Int { browser.tabs.filter { !Agents.shared.sealed($0) }.count }
+    private var available: Int { browser.numberable().count }
 }
 
 struct SplitMenuCommands: View {

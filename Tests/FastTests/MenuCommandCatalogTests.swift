@@ -225,7 +225,7 @@ struct MenuCommandCatalogTests {
             browser.history = History([Visit(url: url.absoluteString, key: Address.pretty(url), title: "Import Extensions", count: 200, last: Date(), typed: 100)])
             for actions in [false, true] {
                 browser.query.actionsPage = actions
-                for words in ["Import", "Import Extensions", "Import Yab Extensions"] {
+                for words in ["Import", "Import Extensions", "Import Another Extensions"] {
                     browser.replaceTyped(words)
                     #expect(browser.offers.first?.kind == .command(.importExtensions))
                     let merged = SearchSuggestions.merge([Suggestion(key: words + " chrome", title: "", url: nil, kind: .suggested)], into: browser.offers, lead: browser.query.lead)

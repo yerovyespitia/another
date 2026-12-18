@@ -270,8 +270,8 @@ struct MailSenseTests {
     // The model reads a mail with the user's own last word before it, and
     // its no stands: a bank's "Did you use your card?" asks for a button.
     @Test func theModelReadsTheThreadAndItsNoStands() {
-        let mine = message("Me <me@example.com>", "Re: Fixed in Yab", "Shortcuts sync is coming in the next update.", ago: 86_400)
-        let theirs = message("Danny <danny@example.com>", "Re: Fixed in Yab", "NordPass works now! Autofill still says locked.", ago: 3600)
+        let mine = message("Me <me@example.com>", "Re: Fixed in Another", "Shortcuts sync is coming in the next update.", ago: 86_400)
+        let theirs = message("Danny <danny@example.com>", "Re: Fixed in Another", "NordPass works now! Autofill still says locked.", ago: 3600)
         let before = MailSense.before(theirs, in: [mine, theirs], me: "me@example.com")
         #expect(before == "Shortcuts sync is coming in the next update.")
         #expect(MailSense.before(mine, in: [mine, theirs], me: "me@example.com") == nil)
@@ -297,9 +297,9 @@ struct MailSenseTests {
         let me = "me@example.com"
         // "Thanks man" under your answer about a Stripe invoice: a person's
         // thanks, not an invoice, and nothing open.
-        let mine = message("Me <me@example.com>", "Re: Bitwarden in Yab",
-                           "Stripe invoice download is fixed in 0.0.23. Yab stays on WebKit.", ago: 2 * 3600)
-        let thanks = message("Chandra <chandra@example.com>", "Re: Bitwarden in Yab",
+        let mine = message("Me <me@example.com>", "Re: Bitwarden in Another",
+                           "Stripe invoice download is fixed in 0.0.23. Another stays on WebKit.", ago: 2 * 3600)
+        let thanks = message("Chandra <chandra@example.com>", "Re: Bitwarden in Another",
                              "Thanks man\n\nOn Wed, 14 Oct 2026 at 6:35 AM <me@example.com> wrote:\n> Stripe invoice download is fixed in 0.0.23.")
         let closed = MailSense.rules(thread([mine, thanks]), messages: [mine, thanks], me: me, now: Self.now)!
         #expect(closed.kind == .person)
@@ -361,8 +361,8 @@ struct MailSenseTests {
         #expect(sensed.gist == "Would you like to schedule a consultation?")
         #expect(MailSense.tidy("wants to know about remaining bugs.") == "Wants to know about remaining bugs")
         // A bare second try at a line takes the sender's words alone.
-        let mine = message("Me <me@example.com>", "Re: Fixed in Yab", "If it still happens on 0.0.23, a screen recording would help.", ago: 86_400)
-        let theirs = message("Danny <danny@example.com>", "Re: Fixed in Yab",
+        let mine = message("Me <me@example.com>", "Re: Fixed in Another", "If it still happens on 0.0.23, a screen recording would help.", ago: 86_400)
+        let theirs = message("Danny <danny@example.com>", "Re: Fixed in Another",
                              "NordPass is fixed! Autofill still says locked.\n\nOn Tue, Oct 13, 2026, 9:05 PM <me@example.com> wrote:\n> If it still happens on 0.0.23, a screen recording would help.")
         let bare = MailSense.prompt(for: theirs, before: MailSense.before(theirs, in: [mine, theirs], me: "me@example.com"), bare: true)
         #expect(!bare.contains("screen recording"))

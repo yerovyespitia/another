@@ -99,7 +99,7 @@ struct SyncInviteTests {
         #expect(Joining.box(code).count == 64)
         let joining = Joining(code: code)
         #expect(Joining.verified(joining.posted, code: "k7qm-4xtd") == joining.publicKey)
-        #expect(Joining.verified(joining.publicKey.base64EncodedString(), code: code) == nil, "a bare key, as an older Yab posts")
+        #expect(Joining.verified(joining.publicKey.base64EncodedString(), code: code) == nil, "a bare key, as an older Another posts")
         #expect(Joining.verified(Joining(code: "ZZZZ-ZZZZ").posted, code: code) == nil, "tagged for another code")
         #expect(Joining.verified(nil, code: code) == nil)
     }

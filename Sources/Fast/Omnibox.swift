@@ -220,9 +220,11 @@ struct Omnibox: View {
     var body: some View {
         GeometryReader { space in
             VStack(spacing: 8) {
-                surface(room: compactList ? min(compactRoom, Self.compactRoom(in: space.size.height, pageTop: pageTop, pageBottom: pageBottom, arc: arc)) : Self.placeRoom(in: space.size.height))
+                surface(room: starting && browser.startPageQuiet ? 0
+                        : compactList ? min(compactRoom, Self.compactRoom(in: space.size.height, pageTop: pageTop, pageBottom: pageBottom, arc: arc)) : Self.placeRoom(in: space.size.height))
             }
-                .frame(width: compactList ? min(arc ? Self.arcWidth : Self.compactWidth, Self.width(in: space.size.width)) : Self.width(in: space.size.width))
+                .frame(width: starting ? min(Self.startWidth, Self.width(in: space.size.width))
+                       : compactList ? min(arc ? Self.arcWidth : Self.compactWidth, Self.width(in: space.size.width)) : Self.width(in: space.size.width))
                 .animation(nil, value: compactList)
                 // A click on the box leaves it up; anywhere else in the
                 // window puts it away (Browser.fieldAway).
@@ -232,7 +234,8 @@ struct Omnibox: View {
                 // measuring. The top edge is what is placed, never the
                 // middle of the field and its list together, which rose by
                 // half of every row that came.
-                .padding(.top, compactList
+                .padding(.top, starting ? pageTop + StartPage.fieldTop
+                    : compactList
                     ? Self.compactTop(in: space.size.height, pageTop: pageTop, pageBottom: pageBottom, arc: arc)
                     : Self.top(in: space.size.height))
                 .frame(maxWidth: .infinity, alignment: .top)
@@ -241,6 +244,14 @@ struct Omnibox: View {
         .padding(.trailing, trail)
         .onReceive(NSApplication.shared.publisher(for: \.effectiveAppearance)) { appAppearance = $0 }
     }
+
+    /// On the start page (StartPage.swift) the field stands at the top of
+    /// the page, as Safari's address field, its list dropping from it.
+    private var starting: Bool {
+        browser.startPageShown && query.place == nil && !query.answering && browser.emojiWords == nil && browser.mailEmpty == nil
+    }
+    /// The start page's field: Safari's smart field's width.
+    static let startWidth: CGFloat = 620
 
     /// The field's width in a space this wide: its own, or, where the page
     /// is narrower than that, the page less a margin on either side, so the
@@ -647,7 +658,11 @@ struct Omnibox: View {
                             }
                         }
                         .frame(height: room + fieldTall)
-                        .footed(foot)
+                        // The start page's field with nothing typed: no list, no foot.
+                        .opacity(room > 0 ? 1 : 0)
+                        .allowsHitTesting(room > 0)
+                        .accessibilityHidden(room == 0)
+                        .footed(foot, shown: room > 0)
                     }
                 } else if let empty = browser.mailEmpty {
                     PlaceEmptyView(browser: browser, query: query, empty: empty)

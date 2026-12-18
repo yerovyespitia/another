@@ -37,7 +37,7 @@ extension QuestionKeysTests {
         }
 
         @MainActor private func ask() async throws -> Task<Bool, Never> {
-            let question = Question(title: "Quit Yab?", yes: "Quit", box: "Don’t ask again")
+            let question = Question(title: "Quit Another?", yes: "Quit", box: "Don’t ask again")
             let answer = Task { @MainActor in await Questions.shared.ask(question) }
             for _ in 0..<100 {
                 if Questions.shared.current?.id == question.id { break }

@@ -174,11 +174,11 @@ struct GeminiACPTests {
             Shell.Found(gemini: fixture.binary.path, env: ["HOME": fixture.root.path, "PATH": "/usr/bin:/bin"])
         }
         let permit = try #require(fixture.consent.consent.permit("gemini"))
-        await account.look(fresh: true, permit: permit, find: find, profile: fixture.root.appendingPathComponent("Yab Gemini"),
+        await account.look(fresh: true, permit: permit, find: find, profile: fixture.root.appendingPathComponent("Another Gemini"),
                            confirmed: { proof = $0 })
         #expect(proof == false && !account.ready)
         try Data().write(to: fixture.root.appendingPathComponent("completed"))
-        await account.look(fresh: true, permit: permit, find: find, profile: fixture.root.appendingPathComponent("Yab Gemini"),
+        await account.look(fresh: true, permit: permit, find: find, profile: fixture.root.appendingPathComponent("Another Gemini"),
                            confirmed: { proof = $0 })
         #expect(proof == true && account.ready)
     }
@@ -200,7 +200,7 @@ struct GeminiACPTests {
         try #require(setenv("YAB_AGENT_GEMINI", fixture.binary.path, 1) == 0)
         account.choice = GeminiChoice(source: .space(UUID()), email: "chosen@example.com")
         account.signIn(permit: try #require(fixture.consent.consent.permit("gemini")),
-                       profile: fixture.root.appendingPathComponent("Yab Gemini"))
+                       profile: fixture.root.appendingPathComponent("Another Gemini"))
         try await check(fixture, account)
     }
 

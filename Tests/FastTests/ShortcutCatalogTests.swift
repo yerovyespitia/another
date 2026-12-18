@@ -684,10 +684,9 @@ struct ShortcutCatalogTests {
         #expect(keymap.isDefault(.fieldAlternate))
     }
 
-    // MARK: ⇧⌘B is the bookmarks bar (feedback #160), ⌃⌘B kept
+    // MARK: No bookmarks bar: ⇧⌘B is mail's Bcc alone
 
     private static var shiftCommandB: Hotkey { Hotkey("b", [.shift, .command]) }
-    private static var controlCommandB: Hotkey { Hotkey("b", [.control, .command]) }
 
     @MainActor
     private func browserOn(_ key: Hotkey, _ keys: [Shortcut.Action: Hotkey]) -> [Shortcut.Action] {
@@ -695,108 +694,10 @@ struct ShortcutCatalogTests {
     }
 
     @MainActor
-    @Test func freshUserHasShiftCommandBOnTheBookmarksBarAndBccInADraft() {
-        #expect(Shortcut.byAction[.bookmarksBar]?.key == Self.shiftCommandB)
+    @Test func shiftCommandBIsBccInADraftAndNothingInTheBrowser() {
         let keys = Keymap.resolved(chosen: [:])
-        #expect(keys[.bookmarksBar] == Self.shiftCommandB)
-        // Mail's Bcc keeps ⇧⌘B while a mail is written: two defaults heard
-        // in different places, never a clash.
-        #expect(keys[.mailBcc] == Self.shiftCommandB)
-        #expect(!Keymap.conflicts(.bookmarksBar, Self.shiftCommandB, .mailBcc, Self.shiftCommandB))
-        #expect(browserOn(Self.shiftCommandB, keys) == [.bookmarksBar])
-        // ⌃⌘B, the old key, still toggles it as a second key.
-        #expect(Shortcut.also[Self.controlCommandB] == .bookmarksBar)
-        #expect(Keymap.alias(Self.controlCommandB, chosen: [:]) == .bookmarksBar)
-        #expect(!keys.values.contains(Self.controlCommandB))
-        expectNoClash(keys, "fresh")
-    }
-
-    @MainActor
-    @Test func aChosenBookmarksBarKeyIsKept() {
-        // Chosen before #160 (any key but ⌃⌘B was stored): stays.
-        let mine = Hotkey("k", [.control, .option, .command])
-        #expect(Keymap.valid(mine, for: .bookmarksBar))
-        let keys = Keymap.resolved(chosen: [Shortcut.Action.bookmarksBar.rawValue: mine.stored])
-        #expect(keys[.bookmarksBar] == mine)
         #expect(keys[.mailBcc] == Self.shiftCommandB)
         #expect(browserOn(Self.shiftCommandB, keys).isEmpty)
-        // ⇧⌘B chosen by hand before, now the default: the same key.
-        let shift = Keymap.resolved(chosen: [Shortcut.Action.bookmarksBar.rawValue: Self.shiftCommandB.stored])
-        #expect(shift[.bookmarksBar] == Self.shiftCommandB)
-        // Taken away on purpose: no key, and ⌃⌘B doesn't answer either.
-        let none = [Shortcut.Action.bookmarksBar.rawValue: ""]
-        #expect(Keymap.resolved(chosen: none)[.bookmarksBar] == nil)
-        #expect(Keymap.alias(Self.controlCommandB, chosen: none) == nil)
-    }
-
-    @MainActor
-    @Test func shiftCommandBChosenForAnotherCommandStaysThere() {
-        let chosen = [Shortcut.Action.bookmarks.rawValue: Self.shiftCommandB.stored]
-        let keys = Keymap.resolved(chosen: chosen)
-        #expect(keys[.bookmarks] == Self.shiftCommandB)
-        #expect(keys[.bookmarksBar] == nil)
-        #expect(browserOn(Self.shiftCommandB, keys) == [.bookmarks])
-        expectNoClash(keys, "show bookmarks on ⇧⌘B")
-        // The bar keeps ⌃⌘B, the key it had before.
-        #expect(Keymap.alias(Self.controlCommandB, chosen: chosen) == .bookmarksBar)
-        // ⌃⌘B chosen for another command is that command's: the key
-        // monitor asks the owners before the second keys.
-        let taken = Keymap.resolved(chosen: [Shortcut.Action.rename.rawValue: Self.controlCommandB.stored])
-        #expect(taken[.rename] == Self.controlCommandB)
-        #expect(taken[.bookmarksBar] == Self.shiftCommandB)
-        #expect(Keymap.mappedBrowserAction(for: Self.controlCommandB, owners: [Self.controlCommandB: .rename]) == .rename)
-    }
-}
-
-/// Register 1163: ⌘1 to ⌘3 freed from Go to Tab could not go to Go to
-/// Space, as Mail's accounts and an answer's picks still held them.
-struct SpaceDigitShortcutTests {
-    @MainActor @Test func digitsFreedFromTabsGoToSpaces() {
-        let one = Hotkey("1", .command)
-        // The pairs the tabs always shared stay shared once a space has the key.
-        #expect(!Keymap.conflicts(.mailAccount1, one, .space1, one))
-        #expect(!Keymap.conflicts(.answerPick1, one, .space1, one))
-        #expect(!Keymap.conflicts(.space1, one, .answerPick1, one))
-        // Two browser actions still can't have one key.
-        #expect(Keymap.conflicts(.tab1, one, .space1, one))
-        // Nor a context action moved onto a key a tab has.
-        #expect(Keymap.conflicts(.answerPick2, one, .space1, one))
-        // Only the spaces share the digits: another browser action doesn't.
-        #expect(Keymap.conflicts(.mailAccount1, one, .duplicate, one))
-        // A key no browser action has by default is still not shared.
-        let j = Hotkey("9", [.command, .option])
-        #expect(Keymap.conflicts(.mailAccount1, j, .space1, j))
-
-        var chosen: [String: String] = [:]
-        for n in 1...3 { chosen["tab\(n)"] = "" }
-        let freed = Keymap.resolved(chosen: chosen)
-        for n in 1...3 {
-            let key = Hotkey(String(n), .command)
-            let space = Shortcut.numbered("space", n)!
-            #expect(Keymap.holders(of: key, for: space, in: freed).isEmpty, "⌘\(n) still held")
-            chosen["space\(n)"] = key.stored
-        }
-        // Still held while the tabs have them.
-        #expect(Keymap.holders(of: one, for: .space1, in: Keymap.resolved(chosen: [:])) == [.tab1])
-
-        // As saved and read back at the next launch.
-        let resolved = Keymap.resolved(chosen: chosen)
-        var owners: [Hotkey: Shortcut.Action] = [:]
-        for (action, key) in resolved where Shortcut.context(action) == .browser { owners[key] = action }
-        for n in 1...3 {
-            let key = Hotkey(String(n), .command)
-            #expect(resolved[Shortcut.numbered("space", n)!] == key)
-            #expect(resolved[Shortcut.numbered("tab", n)!] == nil)
-            #expect(Keymap.mappedBrowserAction(for: key, owners: owners) == Shortcut.numbered("space", n))
-            #expect(resolved[Shortcut.numbered("mailAccount", n)!] == key)
-        }
-        #expect(resolved[.answerPick1] == one)
-        #expect(resolved[.tab4] == Hotkey("4", .command))
-    }
-
-    @Test func tabNumbersOnlyForDigitsThatReachTabs() {
-        #expect(KeyNumbers.numbers(among: [0, 1, 2, 3], count: 4, digits: [4, 5, 9]) == [3: 4])
-        #expect(KeyNumbers.numbers(among: [0, 1, 2, 3], count: 4, digits: [2, 9]) == [1: 2, 3: 9])
-        #expect(KeyNumbers.numbers(among: [0, 1, 2, 3], count: 4, digits: []).isEmpty)
+        #expect(Shortcut.also[Hotkey("b", [.control, .command])] == nil)
     }
 }

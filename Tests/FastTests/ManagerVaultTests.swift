@@ -22,7 +22,7 @@ struct ManagerVaultTests {
         #expect(V.adapter(PasswordManagers.apple)?.depth == .vault)
         // Read by Yab only through the tools checked against stand-ins.
         for id in [PasswordManagers.protonPass, PasswordManagers.dashlane, PasswordManagers.lastPass, V.keeper] {
-            #expect(V.adapter(id)?.depth == .extensionOnly, "\(id) is read by Yab")
+            #expect(V.adapter(id)?.depth == .extensionOnly, "\(id) is read by Another")
         }
     }
 
@@ -105,7 +105,7 @@ struct ManagerVaultTests {
             .init(provider: op, logins: [login("ops@acme.dev", op)]),
         ], host: "github.com"))
         #expect(rows.map(\.title) == ["ann.lee@hey.com", "ann@work.co", "annlee-bot", "ops@acme.dev"])
-        #expect(rows[0].detail == "Saved in Yab and Bitwarden")
+        #expect(rows[0].detail == "Saved in Another and Bitwarden")
         #expect(rows[1].detail == "Saved in NordPass" && rows[1].badge == nord)
         #expect(rows.map(\.group) == [0, 2, 2, 3])
     }
@@ -118,7 +118,7 @@ struct ManagerVaultTests {
     @Test func nothingSaysWhereItLooked() {
         let rows = R.build(.init(managers: [.init(provider: nord, logins: []), .init(provider: bw)], host: "linear.app"))
         #expect(rows.map(\.title) == ["No logins for this site", "Open NordPass"])
-        #expect(rows[0].detail == "Looked in Yab, NordPass and Bitwarden" && !rows[0].pickable)
+        #expect(rows[0].detail == "Looked in Another, NordPass and Bitwarden" && !rows[0].pickable)
         // No manager connected and nothing kept: no list at all, as before.
         #expect(R.build(.init(host: "linear.app")).isEmpty)
     }
@@ -165,7 +165,7 @@ struct ManagerVaultTests {
         #expect(rows.map(\.title) == ["Use Strong Password"])
         #expect(rows[0].shown == made && rows[0].quick && rows[0].detail == " · Bitwarden offers to save it")
         let alone = R.build(.init(host: "github.com", secret: true, fresh: true, generated: made))
-        #expect(alone.first?.detail == " · saved in Yab passwords")
+        #expect(alone.first?.detail == " · saved in Another passwords")
     }
 
     @Test func aManagersOwnMenuIsReadIntoRows() {
@@ -196,9 +196,9 @@ struct ManagerVaultTests {
     @Test func managerWithNothingHereHasNoRow() {
         // NordPass's own menu showed no login for the site: no "Fill with".
         let rows = R.build(.init(yabOn: true, managers: [.init(provider: nord, hybrid: true, none: true)], host: "x.com"))
-        #expect(rows.first?.detail == "Looked in Yab and NordPass" && !rows.contains { if case .hybrid = $0.kind { return true }; return false })
+        #expect(rows.first?.detail == "Looked in Another and NordPass" && !rows.contains { if case .hybrid = $0.kind { return true }; return false })
         let mixed = R.build(.init(yab: [yab("serenacloud")], managers: [.init(provider: nord, hybrid: true, none: true)], host: "x.com"))
-        #expect(mixed.map(\.title) == ["serenacloud"] && mixed[0].detail == "Saved in Yab")
+        #expect(mixed.map(\.title) == ["serenacloud"] && mixed[0].detail == "Saved in Another")
     }
 
     /// 1Password's banner over the page is a frame of the same extension as

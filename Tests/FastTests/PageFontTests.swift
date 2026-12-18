@@ -22,11 +22,11 @@ struct PageFontTests {
     @Test func customFamiliesKeepTheirTextFaceAndSystemEmojiBeforeTheGeneric() {
         for fallback in ["serif", "sans-serif", "monospace"] {
             #expect(PageFonts.family("Example Text", fallback: fallback)
-                    == "\"Example Text\", \"Yab Emoji\", \(fallback)")
+                    == "\"Example Text\", \"Another Emoji\", \(fallback)")
             #expect(PageFonts.family("", fallback: fallback).isEmpty)
         }
         #expect(PageFonts.family("A\"B\\C\nD\rE", fallback: "serif")
-                == "\"A\\\"B\\\\C D E\", \"Yab Emoji\", serif")
+                == "\"A\\\"B\\\\C D E\", \"Another Emoji\", serif")
     }
 
     @Test func allCustomDefaultsUseTheSameFamilyBuilder() {
@@ -45,7 +45,7 @@ struct PageFontTests {
         }
         """)
         fonts.standard = ""
-        #expect(fonts.css.contains("\n:where(html) { font-family: \"Palatino\", \"Yab Emoji\", serif; }\n"))
+        #expect(fonts.css.contains("\n:where(html) { font-family: \"Palatino\", \"Another Emoji\", serif; }\n"))
         fonts.size = 100
         #expect(fonts.css.hasPrefix(PageFonts.emojiFace + "\n@layer {\n:where(html) { font-size: 72px; }"))
         fonts.size = 1
@@ -66,7 +66,7 @@ struct PageFontTests {
     // names covers emoji and their sequence pieces, never these.
     @Test func theEmojiFaceLeavesTextSymbolsToTheTextFonts() throws {
         let face = PageFonts.emojiFace
-        #expect(face.hasPrefix("@font-face { font-family: \"Yab Emoji\"; src: local(\"Apple Color Emoji\")"))
+        #expect(face.hasPrefix("@font-face { font-family: \"Another Emoji\"; src: local(\"Apple Color Emoji\")"))
         #expect(!face.contains("url("))
         let ranges = try PageFonts.emojiRange.components(separatedBy: ", ").map { part -> ClosedRange<UInt32> in
             #expect(part.hasPrefix("U+"))

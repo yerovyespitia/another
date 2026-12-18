@@ -87,7 +87,7 @@ struct PlanTakeoverTests {
     /// Asking the keychain never prompts and never throws: an item that
     /// surely isn't there is simply not there.
     @Test func askingTheKeychainForAMissingItemIsQuiet() async {
-        #expect(!(await PlanAccounts.keychainPresence("Yab test-" + UUID().uuidString, read: PlanAccounts.inKeychain)))
+        #expect(!(await PlanAccounts.keychainPresence("Another test-" + UUID().uuidString, read: PlanAccounts.inKeychain)))
     }
 
     /// Claude Code's get_usage says nothing at the weekly limit, so a new

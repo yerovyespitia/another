@@ -133,8 +133,8 @@ struct FieldStyleTests {
             #expect(!Omnibox.arcHidesAddress(row, lead: "Inbox", among: [tab, history]))
         }
         for kind in [Suggestion.Kind.search, .site("example")] {
-            let search = Suggestion(key: "Yab", title: "Example", url: first, kind: kind)
-            #expect(!Omnibox.arcHidesAddress(search, lead: "Yab", among: [search]))
+            let search = Suggestion(key: "Another", title: "Example", url: first, kind: kind)
+            #expect(!Omnibox.arcHidesAddress(search, lead: "Another", among: [search]))
         }
     }
 

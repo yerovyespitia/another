@@ -47,11 +47,11 @@ struct GeminiTerminalDiagnosticsTests {
 
     @Test func aRecoveredNativeDenialDoesNotPoisonLaterBenignDiagnostics() throws {
         var stream = GeminiStream(yabTools: true)
-        _ = try stream.prompt("Read the page through Yab")
+        _ = try stream.prompt("Read the page through Another")
         _ = try GeminiRunnerTests.initialize(&stream)
         _ = stream.receive(try GeminiRunnerTests.line(["event": "step_update", "step_update": ["conversation_id": "G1", "step_index": 1,
-            "state": "DONE", "step_type": "tool", "tool_name": "view_file", "tool_info": ["error": ["type": "permission_denied", "message": "Yab gives Gemini only its own browser tools."]]]]))
-        stream.diagnostic("view_file auto-denied by Yab's pre-tool hook.\n")
+            "state": "DONE", "step_type": "tool", "tool_name": "view_file", "tool_info": ["error": ["type": "permission_denied", "message": "Another gives Gemini only its own browser tools."]]]]))
+        stream.diagnostic("view_file auto-denied by Another's pre-tool hook.\n")
         #expect(try GeminiRunnerTests.result(&stream)?.succeeded == true)
         stream.diagnostic("CLI shutdown complete.\n")
         #expect(stream.end(code: 0).isEmpty)
@@ -59,12 +59,12 @@ struct GeminiTerminalDiagnosticsTests {
 
     @Test func aConfirmedNativeDenialMayBeReportedAfterTheResult() throws {
         var stream = GeminiStream(yabTools: true)
-        _ = try stream.prompt("Read using Yab")
+        _ = try stream.prompt("Read using Another")
         _ = try GeminiRunnerTests.initialize(&stream)
         _ = stream.receive(try GeminiRunnerTests.line(["event": "step_update", "step_update": ["conversation_id": "G1", "step_index": 1,
-            "state": "ERROR", "step_type": "tool", "tool_name": "list_resources", "tool_info": ["error": ["type": "TOOL_ERROR", "message": "Yab gives Gemini only its own browser tools."]]]]))
+            "state": "ERROR", "step_type": "tool", "tool_name": "list_resources", "tool_info": ["error": ["type": "TOOL_ERROR", "message": "Another gives Gemini only its own browser tools."]]]]))
         #expect(try GeminiRunnerTests.result(&stream)?.succeeded == true)
-        stream.diagnostic("list_resources auto-denied by Yab's pre-tool hook.\n")
+        stream.diagnostic("list_resources auto-denied by Another's pre-tool hook.\n")
         #expect(stream.end(code: 0).isEmpty)
     }
 
@@ -92,7 +92,7 @@ struct GeminiTerminalDiagnosticsTests {
         emit({'event':'step_update','step_update':{'conversation_id':'G1','step_index':2,'state':'DONE','step_type':'tool','tool_name':'mcp_yab-browser_open','tool_info':{'output':'Page opened'}}})
         """#
         try script.replacingOccurrences(of: "RECOVERY_EVENTS", with: recoveredNative ? recovery : "")
-            .replacingOccurrences(of: "LATE_DIAGNOSTIC", with: recoveredNative ? "list_resources auto-denied by Yab pre-tool hook" : "headless mode cannot prompt for approval, auto-denied")
+            .replacingOccurrences(of: "LATE_DIAGNOSTIC", with: recoveredNative ? "list_resources auto-denied by Another pre-tool hook" : "headless mode cannot prompt for approval, auto-denied")
             .write(to: binary, atomically: true, encoding: .utf8)
         try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: binary.path)
         var events: [GeminiStream.Event] = []

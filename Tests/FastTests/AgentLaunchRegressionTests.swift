@@ -61,9 +61,9 @@ struct AgentLaunchRegressionTests {
         _ = stream.receive(try line(["event": "init", "conversation_id": "G1", "init": ["tools": [], "permission_mode": "request-review"]]))
         _ = stream.receive(try line(["event": "step_update", "step_update": ["conversation_id": "G1", "step_index": 1,
             "state": "DONE", "step_type": "tool", "tool_name": "read_url_content",
-            "tool_info": ["error": ["type": "permission_denied", "message": "Yab gives Gemini only its own browser tools."]]]]))
+            "tool_info": ["error": ["type": "permission_denied", "message": "Another gives Gemini only its own browser tools."]]]]))
         #expect(!stream.broken)
-        let events = stream.receive(try line(["event": "result", "result": ["conversation_id": "G1", "status": "SUCCESS", "response": "Used Yab instead"]]))
+        let events = stream.receive(try line(["event": "result", "result": ["conversation_id": "G1", "status": "SUCCESS", "response": "Used Another instead"]]))
         #expect(events.contains { if case .result(let result) = $0 { return result.succeeded }; return false })
     }
 }

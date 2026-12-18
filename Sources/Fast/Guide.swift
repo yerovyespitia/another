@@ -146,7 +146,7 @@ enum Guide {
     }
 
     static func text(_ topic: String?) -> String? {
-        let head = "Yab CLI \(version) · Skill version \(skillVersion)\n\n"
+        let head = "Another CLI \(version) · Skill version \(skillVersion)\n\n"
         switch topic?.lowercased() {
         case nil, "": return head + main
         case "mcp", "tools": return head + tools

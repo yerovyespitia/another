@@ -50,7 +50,7 @@ struct GeminiDefaultTests {
         #expect(setup.anyConnected)
         #expect(!setup.arriving)
         fixture.consent.revoke("gemini")
-        #expect(account.ready, "A CLI login does not itself grant Yab permission")
+        #expect(account.ready, "A CLI login does not itself grant Another permission")
         #expect(!setup.connected("gemini") && !setup.anyConnected && setup.arriving)
     }
     @Test @MainActor func choosingAProviderReplacesThePreviousChoice() {

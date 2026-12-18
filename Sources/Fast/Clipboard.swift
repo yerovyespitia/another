@@ -721,7 +721,7 @@ final class Clips: ObservableObject {
     }
 
     enum Filter: String, CaseIterable {
-        case all = "All Types", text = "Text", links = "Links", images = "Images", colors = "Colors", files = "Files", fast = "From Yab"
+        case all = "All Types", text = "Text", links = "Links", images = "Images", colors = "Colors", files = "Files", fast = "From Another"
 
         func admits(_ clip: Clip) -> Bool {
             switch self {

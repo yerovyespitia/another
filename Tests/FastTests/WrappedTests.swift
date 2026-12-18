@@ -395,7 +395,7 @@ struct WrappedTests {
         c.agentTasks = 120; c.agentRunMinutes = 900; c.formFields = 600; c.mailCleared = 1_200
         let story = WrappedStory.make(c, initials: "SER", period: "FIRST 41 DAYS")!
         let model = WrappedModel(story: story, waiting: 3, period: story.period, initials: "SER")
-        #expect(model.postText.hasPrefix("I'm The Delegator in Yab Wrapped: 120 tasks handed off. About"))
+        #expect(model.postText.hasPrefix("I'm The Delegator in Another Wrapped: 120 tasks handed off. About"))
         model.showHours = false
         #expect(!model.postText.contains("hours back"))
     }

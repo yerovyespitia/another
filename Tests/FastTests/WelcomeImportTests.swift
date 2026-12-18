@@ -54,7 +54,7 @@ struct WelcomeImportTests {
         let pins = Session.Shape(tabs: Session.read(space: Space.pinsID).tabs.filter { !$0.url.hasPrefix("https://example.test/") }, active: 0)
         Session.write(now: true, space: Space.pinsID, pins)
         defer { Session.write(now: true, space: Space.pinsID, pins) }
-        let source = Chromium.Source(name: "Dia", folder: "Yab missing import fixture", service: "", account: "", bundle: TabImport.dia)
+        let source = Chromium.Source(name: "Dia", folder: "Another missing import fixture", service: "", account: "", bundle: TabImport.dia)
         for favorites in [[], ["https://example.test/pinned"]] {
             let id = UUID(), space = UUID()
             let browser = Browser(windowID: id)
@@ -88,7 +88,7 @@ struct WelcomeImportTests {
         browser.spaces = [Space(id: home, name: "Import test", icon: "", ownSignIns: false)]
         browser.spaceID = home
         defer { Session.erase(space: home) }
-        let source = Chromium.Source(name: "Arc", folder: "Yab missing import fixture", service: "", account: "", bundle: TabImport.arc)
+        let source = Chromium.Source(name: "Arc", folder: "Another missing import fixture", service: "", account: "", bundle: TabImport.arc)
         let a = URL(string: "https://left.test/#one")!, b = URL(string: "https://right.test/#two")!
         let one = TabImport.Place(id: "Arc:fixture-one-\(UUID().uuidString)", name: "Work", profile: "Default", shared: true, pinned: [],
                                   kept: [TabImport.Entry(url: a, title: "Left", folder: "Work › Research"), TabImport.Entry(url: b, title: "Right")],
@@ -120,7 +120,7 @@ struct WelcomeImportTests {
         let previousSpaces = Spaces.read()
         defer { Spaces.write(previousSpaces) }
         let browser = Browser()
-        let source = Chromium.Source(name: "Arc", folder: "Yab missing import fixture", service: "", account: "", bundle: TabImport.arc)
+        let source = Chromium.Source(name: "Arc", folder: "Another missing import fixture", service: "", account: "", bundle: TabImport.arc)
         let pin = URL(string: "https://named-pin.test/")!, kept = URL(string: "https://named-kept.test/")!
         func place(_ id: String) -> TabImport.Place {
             TabImport.Place(id: "Arc:\(id)-\(UUID().uuidString)", name: id, profile: "Default", shared: true,
@@ -160,7 +160,7 @@ struct WelcomeImportTests {
             Session.Entry(url: b, title: "Right", pin: nil, name: nil, seen: nil),
         ], active: 0, pairs: [Session.Pair(first: 0, second: 1, share: 0.5)]))
         defer { Session.erase(space: id) }
-        let source = Chromium.Source(name: "Chrome", folder: "Yab missing import fixture", service: "", account: "", bundle: "com.google.Chrome")
+        let source = Chromium.Source(name: "Chrome", folder: "Another missing import fixture", service: "", account: "", bundle: "com.google.Chrome")
         let place = TabImport.Place(id: origin, name: "Unopened", profile: "Profile 1", shared: false,
             pinned: [TabImport.Entry(url: URL(string: "https://new.test/pin")!, title: "Pin")],
             kept: [TabImport.Entry(url: URL(string: "https://new.test/kept")!, title: "Kept")], open: [])
@@ -177,7 +177,7 @@ struct WelcomeImportTests {
         let previousSpaces = Spaces.read()
         defer { Spaces.write(previousSpaces) }
         let browser = Browser()
-        let source = Chromium.Source(name: "Aside", folder: "Yab missing import fixture", service: "", account: "", bundle: AsideImport.bundle)
+        let source = Chromium.Source(name: "Aside", folder: "Another missing import fixture", service: "", account: "", bundle: AsideImport.bundle)
         let place = TabImport.Place(id: "Aside:fixture-\(UUID().uuidString)", name: "Work", profile: "Profile 1", shared: false,
                                    pinned: [], open: [TabImport.Entry(url: URL(string: "https://work.test/")!, title: "Work")])
         let oldSpace = browser.spaceID

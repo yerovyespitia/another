@@ -206,7 +206,7 @@ enum Command: String, CaseIterable {
     /// in another browser.
     case bringCards
     case importYabPasswords
-    case bookmarkPage, reader, find, print, capture, duplicate, copyAddress, copyMarkdownLink, pasteAndMatchStyle, floatVideo, hide, closeTab
+    case bookmarkPage, addToReadingList, reader, find, print, capture, duplicate, copyAddress, copyMarkdownLink, pasteAndMatchStyle, floatVideo, hide, closeTab
     /// The site in front kept light, or dark again (DarkPages.swift).
     case darkPage
     case reload, hardReload, clearCookies, zoomIn, zoomOut, actualSize, pinTab, unpinTab, closeOthers, closeBefore, closeAfter, hidden, inspector, console
@@ -287,12 +287,13 @@ enum Command: String, CaseIterable {
         case .downloads: return "Downloads"
         case .bookmarks: return "Bookmarks"
         case .passwords: return "Passwords"
-        case .importYabPasswords: return "Import Yab Passwords…"
+        case .importYabPasswords: return "Import Another Passwords…"
         case .autofill: return "Cards and Addresses"
         case .bringCards: return "Bring In Cards and Addresses"
         case .settings: return "Settings"
-        case .manual: return "Yab Manual"
+        case .manual: return "Another Manual"
         case .bookmarkPage: return "Bookmark This Page"
+        case .addToReadingList: return "Add to Reading List"
         case .reader: return "Reading Mode"
         case .darkPage: return "Dark Page"
         case .find: return "Find on Page"
@@ -334,10 +335,10 @@ enum Command: String, CaseIterable {
         case .look: return "Edit Look"
         case .feedback: return "Send Feedback"
         case .invite: return "Invite a Friend…"
-        case .wrapped: return "Yab Wrapped"
+        case .wrapped: return "Another Wrapped"
         case .checkUpdates: return "Check for Updates"
         case .restartUpdate: return "Restart to Update"
-        case .makeDefault: return "Make Yab the Default Browser"
+        case .makeDefault: return "Make Another the Default Browser"
         case .splitView: return "Split View"
         case .separate: return "Separate Split View"
         case .showBar: return "Show Address Bar"
@@ -417,7 +418,7 @@ enum Command: String, CaseIterable {
         case .aiWhenAsked: return ["ai when asked", "when asked", "ai only when i ask"]
         case .hideAIRows: return ["hide ai rows", "hide ask and task", "hide ask rows", "remove ask and task"]
         case .showAIRows: return ["show ai rows", "show ask and task", "show ask rows"]
-        case .importYabPasswords: return ["import passwords", "import Yab passwords", "import to Apple Passwords", "importpasswords"]
+        case .importYabPasswords: return ["import passwords", "import Another passwords", "import to Apple Passwords", "importpasswords"]
         case .closeBefore:
             return ["close tabs to the left", "close tabs above", "close before", "close left", "close above"]
         case .closeAfter:
@@ -514,6 +515,7 @@ enum Command: String, CaseIterable {
         case .settings: return "options"
         case .manual: return "features how to use product learn tutorial"
         case .bookmarkPage: return "add save favorite star"
+        case .addToReadingList: return "reading list read later save page pocket"
         case .reader: return "article read"
         case .darkPage: return "dark night theme invert black"
         case .find: return "search text page"
@@ -608,6 +610,7 @@ enum Command: String, CaseIterable {
         case .downloads: return "yab.download"
         case .bookmarks: return "bookmark"
         case .bookmarkPage: return "yab.bookmark.plus"
+        case .addToReadingList: return "eyeglasses"
         case .passwords: return "key"
         case .importYabPasswords: return "key"
         case .autofill: return "yab.card"
@@ -696,6 +699,7 @@ enum Command: String, CaseIterable {
             case .newTabInFolder: return Keymap.shared.keys(.newTabInFolder)?.text ?? ""
             case .devModeOn, .devModeOff: return Keymap.shared.keys(.devMode)?.text ?? ""
             case .bookmarkPage: return Keymap.shared.keys(.bookmark)?.text ?? ""
+            case .addToReadingList: return Keymap.shared.keys(.readingList)?.text ?? ""
             case .feedback: return Keymap.shared.keys(.sendFeedback)?.text ?? ""
             default: return Hotkeys.shared.keys(default: defaultKeys)
             }
@@ -714,7 +718,7 @@ enum Command: String, CaseIterable {
         case .bookmarks: return "⌥⌘B"
         case .passwords: return "⌥⌘L"
         case .settings: return "⌘,"
-        case .bookmarkPage: return ""
+        case .bookmarkPage, .addToReadingList: return ""
         case .reader: return "⌥⌘R"
         case .darkPage: return "⌥⇧D"
         case .find: return "⌘F"
@@ -805,6 +809,8 @@ enum Command: String, CaseIterable {
             return look.changed && (self == .customizationOff ? look.enabled : !look.enabled)
         case .duplicate, .copyAddress, .copyMarkdownLink:
             return (browser.fieldGuest ?? browser.active).map { !$0.isBlank } ?? false
+        case .addToReadingList:
+            return browser.active?.address.map { ReadingList.keepable($0) && !ReadingList.contains($0) } ?? false
         case .bookmarkPage, .reader, .find, .print, .capture, .floatVideo, .hide,
              .reload, .hardReload, .clearCookies, .zoomIn, .zoomOut, .actualSize, .inspector, .console:
             return page
@@ -861,8 +867,8 @@ enum Command: String, CaseIterable {
         case .fillSign: return browser.active?.paper.pdf == true && browser.active?.paper.desk == nil
         case .expandJSON: return browser.jsonFront?.json?.shown == .tree && browser.jsonFront?.json?.ndjson == false
         case .hideBar: return browser.prefs.addressBar
-        case .showShelf: return browser.prefs.bookmarkBar != .always
-        case .hideShelf: return browser.prefs.bookmarkBar == .always
+        // No bookmarks bar any more: pins are the bookmarks.
+        case .showShelf, .hideShelf: return false
         // In full screen the column is only ever out for a while over the
         // page: it can be brought out, never put away.
         case .showSidebar: return browser.prefs.sidebar && browser.prefs.sideShut
@@ -912,6 +918,7 @@ enum Command: String, CaseIterable {
         case .settings: browser.tuning = true
         case .manual: browser.open(Guide.manualURL, foreground: true)
         case .bookmarkPage: browser.bookmarkCurrent()
+        case .addToReadingList: browser.addToReadingList()
         case .reader: browser.toggleReader()
         case .darkPage: browser.toggleDarkPage()
         case .find: browser.openFind()
@@ -964,7 +971,7 @@ enum Command: String, CaseIterable {
         // is the note written in by the Update button once it is in (UpdateDoodle).
         case .checkUpdates:
             Updater.shared.check { found in
-                if found == nil { browser.announce("Yab is up to date", mark: "checkmark.circle") }
+                if found == nil { browser.announce("Another is up to date", mark: "checkmark.circle") }
             }
         case .restartUpdate: Updater.shared.relaunch()
         case .makeDefault: Links.becomeDefault { _ in }

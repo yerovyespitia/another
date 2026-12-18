@@ -121,7 +121,7 @@ struct SyncWireTests {
 
     static var tree: [Bookmark] {
         [
-            Bookmark(id: UUID(uuidString: "33333333-0000-4000-8000-000000000001")!, title: "Yab", url: "https://yetanotherbrowser.com/",
+            Bookmark(id: UUID(uuidString: "33333333-0000-4000-8000-000000000001")!, title: "Another", url: "https://yetanotherbrowser.com/",
                      children: nil, added: Date(timeIntervalSince1970: t(9000))),
             Bookmark(id: UUID(uuidString: "33333333-0000-4000-8000-000000000002")!, title: "Reading", url: nil, children: [
                 Bookmark(id: UUID(uuidString: "33333333-0000-4000-8000-000000000003")!, title: "Essay", url: "https://paulgraham.com/greatwork.html",

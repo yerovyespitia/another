@@ -115,7 +115,7 @@ struct VaultSpacesTests {
                                            managers: [.init(provider: "bitwarden", logins: [managed])], host: "example.com",
                                            here: home, spaces: names))
         #expect(rows.map(\.title).prefix(3) == ["home@example.com", "vault@example.com", "work@example.com"])
-        #expect(rows[2].detail == "💼 Work · Saved in Yab")
+        #expect(rows[2].detail == "💼 Work · Saved in Another")
     }
 
     // MARK: sync

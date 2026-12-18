@@ -8,7 +8,7 @@ import WebKit
 @MainActor
 @Suite(.serialized)
 struct StoppedPageReplyTests {
-    private static let notice = "Yab loaded the replacement page again to save memory. Read it again."
+    private static let notice = "Another loaded the replacement page again to save memory. Read it again."
     private static let rejection = "old document reply fixture"
 
     @MainActor private final class Reply {

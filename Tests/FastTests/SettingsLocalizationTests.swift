@@ -39,7 +39,7 @@ struct SettingsLocalizationTests {
         #expect(SettingsWords.text("Claude", bundle: en) == "Claude")
         #expect(SettingsWords.format("Opens %@", ["Spaces"], bundle: en) == "Opens Spaces")
         #expect(SettingsWords.format("Suggest searches from %@", ["Google"], bundle: en) == "Suggest searches from Google")
-        #expect(SettingsWords.format("Yab %@ is available", ["0.99.0"], bundle: en) == "Yab 0.99.0 is available")
+        #expect(SettingsWords.format("Another %@ is available", ["0.99.0"], bundle: en) == "Another 0.99.0 is available")
         #expect(SettingsWords.format("%ld cards", [3], bundle: en) == "3 cards")
     }
 

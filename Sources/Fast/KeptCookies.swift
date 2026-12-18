@@ -161,7 +161,7 @@ enum KeptCookies {
         var item = query
         item[kSecValueData as String] = data
         item[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-        item[kSecAttrLabel as String] = "Yab session sign-ins"
+        item[kSecAttrLabel as String] = "Another session sign-ins"
         Keychain.add(item as CFDictionary, nil)
     }
 

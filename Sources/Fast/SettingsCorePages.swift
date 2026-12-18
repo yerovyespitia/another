@@ -30,7 +30,7 @@ struct GeneralPage: View {
                     .frame(width: 40, height: 40)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(updater.stage == .none ? "Yab \(Updater.version)" : versionTitle)
+                    Text(updater.stage == .none ? "Another \(Updater.version)" : versionTitle)
                         .font(.system(size: 13, weight: .semibold))
                     Text(updater.stage == .none ? SettingsWords.text("Up to date. ") + versionDetail : versionDetail)
                         .font(.callout)
@@ -51,7 +51,7 @@ struct GeneralPage: View {
             .onChange(of: nightly) { _, on in
                 if !on { Task { await offerStable() } }
             }
-            SettingsRow("Update automatically", detail: "Restart Yab to install updates while your Mac is idle.") {
+            SettingsRow("Update automatically", detail: "Restart Another to install updates while your Mac is idle.") {
                 Toggle("Update automatically", isOn: $automatic)
                     .labelsHidden()
                     .toggleStyle(.switch)
@@ -61,7 +61,7 @@ struct GeneralPage: View {
         }
         Section {
             EngineGeneralRows(model: model)
-            ShortcutActionRow(does: SettingsWords.text("Show Yab"), action: .showYab,
+            ShortcutActionRow(does: SettingsWords.text("Show Another"), action: .showYab,
                               slot: Keymap.shared.slot(.showYab), pill: true)
                 .settingsAnchor("show-yab")
         }
@@ -124,26 +124,26 @@ struct GeneralPage: View {
         // Found, but its last try to go in place failed: Check Now tries
         // again (Updater.landing).
         case .none:
-            if let missed = updater.missed { return SettingsWords.format("Yab %@ is available", [missed.version]) }
-            return SettingsWords.text("Yab is up to date")
-        case .fetching(let next): return SettingsWords.format("Downloading Yab %@…", [next.version])
-        case .ready(let next): return SettingsWords.format("Yab %@ is downloaded", [next.version])
-        case .offered(let next): return SettingsWords.format("Yab %@ is available", [next.version])
+            if let missed = updater.missed { return SettingsWords.format("Another %@ is available", [missed.version]) }
+            return SettingsWords.text("Another is up to date")
+        case .fetching(let next): return SettingsWords.format("Downloading Another %@…", [next.version])
+        case .ready(let next): return SettingsWords.format("Another %@ is downloaded", [next.version])
+        case .offered(let next): return SettingsWords.format("Another %@ is available", [next.version])
         }
     }
 
     private var versionDetail: String {
         switch updater.stage {
         case .none:
-            return updater.lastChecked.map { SettingsWords.format("Checked %@. Yab looks every hour", [$0.formatted(.relative(presentation: .named).locale(AppDates.locale))]) }
-                ?? SettingsWords.text("Yab looks for a new version every hour")
+            return updater.lastChecked.map { SettingsWords.format("Checked %@. Another looks every hour", [$0.formatted(.relative(presentation: .named).locale(AppDates.locale))]) }
+                ?? SettingsWords.text("Another looks for a new version every hour")
         // What's new is the card's to say after the restart, with the
         // changelog; a release's notes are a paragraph, not a row's line.
         case .fetching:
             return SettingsWords.text("In the background. Your settings stay as they are")
         // A critical one doesn't wait to be opened (Updater.Away).
         case .ready(let next):
-            return next.critical ? SettingsWords.text("A fix: Yab restarts for it once you are away") : SettingsWords.text("It takes over the next time Yab opens")
+            return next.critical ? SettingsWords.text("A fix: Another restarts for it once you are away") : SettingsWords.text("It takes over the next time Another opens")
         case .offered:
             return SettingsWords.text("Install it from the disk image, like the first time")
         }
@@ -155,7 +155,7 @@ struct GeneralPage: View {
         case .none:
             Button(SettingsWords.text(updater.checking ? "Checking…" : "Check Now")) {
                 updater.check { found in
-                    if found == nil { browser.announce("Yab is up to date", mark: "checkmark.circle", on: SettingsWindow.shared.toaster) }
+                    if found == nil { browser.announce("Another is up to date", mark: "checkmark.circle", on: SettingsWindow.shared.toaster) }
                 }
             }
             .settingsButton()
@@ -306,20 +306,6 @@ struct AppearancePage: View {
                     .controlSize(.small)
             }
             .settingsAnchor("peek-address")
-            SettingsRow("Bookmarks bar", detail: "Show bookmarks above the page.") {
-                // Through the browser, so the row comes and goes the way
-                // ⇧⌘B carries it, not in one jump.
-                Toggle(SettingsWords.text("Bookmarks bar"), isOn: Binding(get: { browser.bookmarkBarAsked == .always },
-                                                      set: { browser.setBookmarkBar($0 ? .always : .never) }))
-                    .labelsHidden()
-                    .toggleStyle(.switch)
-                    .controlSize(.small)
-            }
-            .settingsAnchor("bookmarks-bar")
-            if browser.bookmarkBarAsked == .always {
-                MenuRow("Bookmarks show", options: BookmarkStyle.allCases.map { (title: $0.title, value: $0) }, selection: $prefs.bookmarkStyle)
-                    .settingsAnchor("bookmarks-style")
-            }
         }
     }
 
@@ -505,7 +491,7 @@ struct TabsPage: View {
                     .controlSize(.small)
             }
             .settingsAnchor("meeting-folders")
-            SettingsRow("Picture in Picture automatically", detail: floatKey.keys.map { "Float videos when you leave the tab or Yab, and on calls. Use \($0.settingsHint) manually." } ?? "Float videos when you leave the tab or Yab, and on calls.") {
+            SettingsRow("Picture in Picture automatically", detail: floatKey.keys.map { "Float videos when you leave the tab or Another, and on calls. Use \($0.settingsHint) manually." } ?? "Float videos when you leave the tab or Another, and on calls.") {
                 Toggle(SettingsWords.text("Picture in Picture automatically"), isOn: $prefs.floatsOnLeave)
                     .labelsHidden()
                     .toggleStyle(.switch)
@@ -683,7 +669,7 @@ struct PasswordsPage: View {
         PasswordManagersSection(prefs: prefs, model: model, browser: browser)
         if prefs.usesYabPasswords {
             Section {
-                FeatureRow("Saved in Yab", icon: "key", tint: .systemGray,
+                FeatureRow("Saved in Another", icon: "key", tint: .systemGray,
                            detail: "View saved passwords.") {
                     Button(SettingsWords.text("Open")) { openPasswords() }.settingsButton()
                 }
@@ -707,8 +693,8 @@ struct PasswordsPage: View {
             }
         } else {
             Section {
-                FeatureRow("Saved in Yab", icon: "key", tint: .systemGray,
-                           detail: "Passwords remain in your keychain. Enable Yab passwords to fill them.") {
+                FeatureRow("Saved in Another", icon: "key", tint: .systemGray,
+                           detail: "Passwords remain in your keychain. Enable Another passwords to fill them.") {
                     Button(SettingsWords.text("Open")) { openPasswords() }.settingsButton()
                 }
                     .settingsAnchor("your-passwords")
@@ -719,7 +705,7 @@ struct PasswordsPage: View {
                 SettingsRow("Sites you turned down", detail: "Password saving is disabled for \(Vault.never.count) sites.") {
                     Button(SettingsWords.text("Forget")) {
                         Vault.never = []
-                        browser.announce("Yab offers on every site again", mark: "key", on: SettingsWindow.shared.toaster)
+                        browser.announce("Another offers on every site again", mark: "key", on: SettingsWindow.shared.toaster)
                     }
                     .settingsButton()
                 }
@@ -737,7 +723,7 @@ struct PasswordsPage: View {
             saving = "\(owner.name) fills and saves passwords on pages while its extension is on."
         }
         let passkeys = !prefs.passkeysPossible
-            ? "Passkeys are not yet available in Yab."
+            ? "Passkeys are not yet available in Another."
             : Passkeys.access == .denied
             ? "Allow passkeys in System Settings › Privacy & Security › Passkeys Access for Web Browsers."
             : "Passkeys use Touch ID, iCloud, a phone nearby or a security key."
@@ -931,7 +917,7 @@ struct PrivacyPage: View {
         if let chosen = shield.chosen {
             let name = Blockers.name(chosen)
             if shield.failed == chosen { return "\(name)'s rules didn't load. Built-in blocks meanwhile." }
-            if shield.source == .extension(chosen) { return "\(name) blocks ads and trackers. YouTube's ads are still taken out by Yab." }
+            if shield.source == .extension(chosen) { return "\(name) blocks ads and trackers. YouTube's ads are still taken out by Another." }
             return "Built-in blocks until \(name) is ready."
         }
         // What Built-in blocks with: "208,887 rules from 9 lists · updated 12 min ago".
@@ -1087,8 +1073,8 @@ struct SentToYabSettings: View {
 
     var body: some View {
         if Updater.site != nil {
-            Section(SettingsWords.text("Sent to Yab")) {
-                SettingsRow("Automatically send crash reports", detail: "Send crash and hang reports, Yab and macOS versions. No page content or typed text. When off, each new crash asks for approval.") {
+            Section(SettingsWords.text("Sent to Another")) {
+                SettingsRow("Automatically send crash reports", detail: "Send crash and hang reports, Another and macOS versions. No page content or typed text. When off, each new crash asks for approval.") {
                     Toggle(SettingsWords.text("Automatically send crash reports"), isOn: $sendsCrashes)
                         .labelsHidden()
                         .toggleStyle(.switch)
@@ -1121,14 +1107,14 @@ struct CreditsPage: View {
         PageHero(page: .credits)
         Section {
             CreditRow(art: "Search", name: "Search", by: "Office Commun",
-                      thanks: "The open-source browser Yab grew from. Every page here started as theirs.",
+                      thanks: "The open-source browser Another grew from. Every page here started as theirs.",
                       site: "https://github.com/driceroland/Search")
                 .settingsAnchor("thanks")
             CreditRow(art: "Arc", name: "Arc", by: "The Browser Company",
-                      thanks: "Much of how Yab looks is inspired by Arc. Thank you for showing a browser can be calm, warm and a little playful.",
+                      thanks: "Much of how Another looks is inspired by Arc. Thank you for showing a browser can be calm, warm and a little playful.",
                       site: "https://arc.net")
             CreditRow(art: "Raycast", name: "Raycast", by: "Raycast",
-                      thanks: "Yab’s settings, commands and AI are inspired by Raycast. Thank you for showing how kind a Mac app can feel.",
+                      thanks: "Another’s settings, commands and AI are inspired by Raycast. Thank you for showing how kind a Mac app can feel.",
                       site: "https://www.raycast.com")
         }
         // What the licenses of code inside the app ask to be shown.
@@ -1137,7 +1123,7 @@ struct CreditsPage: View {
                 link("Acknowledgements") { NSWorkspace.shared.open(notices) }
                     .settingsAnchor("acknowledgements")
             } footer: {
-                SettingsNote("Licenses for open-source software used in Yab.")
+                SettingsNote("Licenses for open-source software used in Another.")
             }
         }
     }

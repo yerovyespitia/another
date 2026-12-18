@@ -146,7 +146,7 @@ struct NativeSetting {
         flag("mail-sense", "Sort and sum up on this Mac", key: "mail.sense", default: true),
         flag("mail-summaries", "Split summaries", key: "mail.summaries", default: false),
         flag("mail-pixels", "Block tracking pixels", key: "mail.pixels", default: true),
-        flag("mail-pdf-yab", "Open PDFs from Mail in Yab", key: "mail.pdf.yab", default: true),
+        flag("mail-pdf-yab", "Open PDFs from Mail in Another", key: "mail.pdf.yab", default: true),
         flag("mail-ahead", "Write replies ahead", key: "mail.ahead", default: false),
         count("mail-undo", "Undo send, in seconds", key: "mail.undo", default: 5, values: [5, 10, 20]),
         flag("mail-signature-replies", "Signature in replies and forwards", key: "mail.signature.replies", default: true),
@@ -238,8 +238,6 @@ struct NativeSetting {
         boolean("address-bar", "Address bar", \.addressBar),
         boolean("full-url", "Show full URL", \.fullURL),
         boolean("peek-address", "Show address bar in Peek", \.peekAddress),
-        choice("bookmarks-bar", "Bookmarks bar", \.bookmarkBar, values: BookmarkBarMode.allCases.map(\.rawValue)),
-        choice("bookmarks-style", "Bookmarks show", \.bookmarkStyle, values: BookmarkStyle.allCases.map(\.rawValue)),
         choice("window", "Window background", \.backdrop, values: Backdrop.allCases.map(\.rawValue)),
         choice("color", "Background color", \.swatch, values: Swatch.allCases.map(\.rawValue)),
         number("transparency", "Background transparency", \.backdropTransparency, range: 0...1),
@@ -257,7 +255,7 @@ struct NativeSetting {
         boolean("opt-shift-folders", "⌥⇧-click puts a tab in a folder", \.optShiftFolders),
         boolean("meeting-folders", "Group tabs for meetings", \.meetingFolders),
         boolean("today-every-window", "Today's tabs in every window", \.todayEveryWindow),
-        boolean("float-leave", "Picture in Picture automatically, when leaving a video's tab or Yab", \.floatsOnLeave),
+        boolean("float-leave", "Picture in Picture automatically, when leaving a video's tab or Another", \.floatsOnLeave),
         flag("float-snap", "Snap Picture in Picture to edges", key: Floater.snapToEdgesKey, default: true) { on in
             for browser in BrowserWindows.shared.browsers { browser.floater.snapToEdges(on) }
         },

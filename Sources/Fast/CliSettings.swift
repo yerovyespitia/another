@@ -139,7 +139,7 @@ enum CliSettings {
                 while keeps(result), let id = operation(of: result), Date() < limit {
                     if !told, status(of: result) == "needs_user" {
                         told = true
-                        FileHandle.standardError.write(Data("Waiting for your yes in Yab…\n".utf8))
+                        FileHandle.standardError.write(Data("Waiting for your yes in Another…\n".utf8))
                     }
                     result = Mcp.call("native_operation", ["operationId": id, "seconds": 10])
                 }

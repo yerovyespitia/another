@@ -51,28 +51,28 @@ struct WebKitIPCBoundaryTests {
         let plain: NSError? = await withCheckedContinuation { continuation in
             web.evaluateJavaScript(huge) { _, error in continuation.resume(returning: error as NSError?) }
         }
-        #expect(plain?.domain == "Yab.WebKitIPC")
+        #expect(plain?.domain == "Another.WebKitIPC")
         let world: NSError? = await withCheckedContinuation { continuation in
             web.evaluateJavaScript(huge, in: nil, in: .defaultClient) { result in
                 if case .failure(let error) = result { continuation.resume(returning: error as NSError) }
                 else { continuation.resume(returning: nil) }
             }
         }
-        #expect(world?.domain == "Yab.WebKitIPC")
+        #expect(world?.domain == "Another.WebKitIPC")
         let async: NSError? = await withCheckedContinuation { continuation in
             web.callAsyncJavaScript("return text.length", arguments: ["text": huge], in: nil, in: .page) { result in
                 if case .failure(let error) = result { continuation.resume(returning: error as NSError) }
                 else { continuation.resume(returning: nil) }
             }
         }
-        #expect(async?.domain == "Yab.WebKitIPC")
+        #expect(async?.domain == "Another.WebKitIPC")
         let quiet: NSError? = await withCheckedContinuation { continuation in
             web.callAsyncQuietly("return text.length", arguments: ["text": huge]) { result in
                 if case .failure(let error) = result { continuation.resume(returning: error as NSError) }
                 else { continuation.resume(returning: nil) }
             }
         }
-        #expect(quiet?.domain == "Yab.WebKitIPC")
+        #expect(quiet?.domain == "Another.WebKitIPC")
         #expect(web.loadHTMLString(huge, baseURL: nil) == nil)
         // A small page with no base URL goes through to loadData with a nil
         // base, as mail's warm-up does; 0.46.11 crashed here.
@@ -85,7 +85,7 @@ struct WebKitIPCBoundaryTests {
         let snapshot: NSError? = await withCheckedContinuation { continuation in
             web.takeSnapshot(with: shot) { _, error in continuation.resume(returning: error as NSError?) }
         }
-        #expect(snapshot?.domain == "Yab.WebKitIPC")
+        #expect(snapshot?.domain == "Another.WebKitIPC")
         // Still usable after every refusal; these are real WebKit evaluations.
         let answer = try await web.evaluateJavaScript("6 * 7")
         #expect((answer as? NSNumber)?.intValue == 42)

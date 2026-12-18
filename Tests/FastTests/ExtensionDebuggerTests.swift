@@ -68,7 +68,7 @@ struct ExtensionDebuggerTests {
         chrome.debugger.attach({ targetId: "abc" }, "1.3").catch((e) => results.target = e.message);
         """#)
         #expect(c.evaluateScript("results.missing")?.toString() == "No tab with given id 99.")
-        #expect(c.evaluateScript("results.target")?.toString() == "Only tabs can be debugged in Yab.")
+        #expect(c.evaluateScript("results.target")?.toString() == "Only tabs can be debugged in Another.")
     }
 
     @Test func sendCommandAnswersByPromiseAndByCallback() async throws {

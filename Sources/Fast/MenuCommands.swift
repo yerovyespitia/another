@@ -27,7 +27,7 @@ enum MenuCommands {
         .moveTabToWindow, .smallWindow, .reopenWindow, .fullScreen, .exitFullScreen, .undoBrowserAction,
         .newSpace, .switchSpace, .moveToSpace, .renameSpace, .deleteSpace,
         .moveToFolder, .moveOutOfFolder, .renameFolder, .newFolderInside, .ungroupFolder, .newLiveFolder,
-        .pasteAndGo, .muteSite, .unmuteSite, .translatePage, .showOriginalPage, .fillForm,
+        .pasteAndGo, .addToReadingList, .muteSite, .unmuteSite, .translatePage, .showOriginalPage, .fillForm,
         .copyPageMarkdown, .savePageMarkdown, .captureFullPage, .keepPeek, .splitPeek,
         .showChat, .hideChat, .takeOverAgent, .stopAgent, .muteCall, .unmuteCall, .joinMeeting,
         .inspectElement, .measurePage, .hideRulers,
@@ -52,7 +52,7 @@ enum MenuCommands {
                     SettingsWindow.shared.showExtension(ExtensionAdd.Step.arrival.rawValue, for: browser)
                 }
             }
-        add(.importExtensions, "Import Extensions", ["Import", "Import Yab Extensions", "import WebKit extensions"],
+        add(.importExtensions, "Import Extensions", ["Import", "Import Another Extensions", "import WebKit extensions"],
             symbol: "puzzlepiece.extension", opens: true, when: { browser in
                 guard PageEngineFactory.chromiumEnabled else { return false }
                 if #available(macOS 15.4, *) {
@@ -402,7 +402,7 @@ enum MenuCommands {
     static let legacyKeys: [Command: Shortcut.Action] = [
         .newWindow: .newWindow, .newTab: .newTab, .privateTab: .privateTab, .reopen: .reopen,
         .history: .history, .downloads: .downloads, .bookmarks: .bookmarks, .passwords: .passwords,
-        .settings: .settings, .bookmarkPage: .bookmark, .reader: .reader, .darkPage: .darkPage,
+        .settings: .settings, .bookmarkPage: .bookmark, .addToReadingList: .readingList, .reader: .reader, .darkPage: .darkPage,
         .find: .find, .print: .print, .capture: .capture, .duplicate: .duplicate,
         .copyAddress: .copyAddress, .copyMarkdownLink: .copyMarkdownLink, .floatVideo: .float,
         .hide: .hide, .closeTab: .closeTab, .reload: .reload, .hardReload: .hardReload,
@@ -412,7 +412,7 @@ enum MenuCommands {
         .closeAfter: .closeAfter, .folderWithTabs: .folderWithTabs, .newTabInFolder: .newTabInFolder,
         .blankWindow: .blankWindow,
         .splitView: .split, .separate: .split, .showBar: .addressBar, .hideBar: .addressBar,
-        .showShelf: .bookmarksBar, .hideShelf: .bookmarksBar, .mail: .mail,
+        .mail: .mail,
         .devModeOn: .devMode, .devModeOff: .devMode, .feedback: .sendFeedback,
         .showSidebar: .column, .hideSidebar: .column, .showStrip: .column, .hideStrip: .column,
         .newYork: .sidebarTabs, .sanFrancisco: .sidebarTabs, .jsonText: .jsonView, .jsonTree: .jsonView,

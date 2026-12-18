@@ -36,7 +36,7 @@ enum YabPhone: Hashable {
     /// Beside ⌘T's list, under the code.
     var fieldWords: String {
         switch self {
-        case .iPhone: "TestFlight opens. Install Yab there, then choose Join Your Mac and your spaces and tabs follow."
+        case .iPhone: "TestFlight opens. Install Another there, then choose Join Your Mac and your spaces and tabs follow."
         case .android: "The alpha downloads. Allow the install, then choose Join Your Mac and your spaces and tabs follow."
         }
     }
@@ -76,7 +76,7 @@ enum PhoneBeta {
 
     /// The row under Set up Yab, in the words of the rows beside it.
     static var hint: Hint {
-        Hint(id: hintID, icon: .picture(Pictures.iphone, site: nil), title: "Put Yab on my phone",
+        Hint(id: hintID, icon: .picture(Pictures.iphone, site: nil), title: "Put Another on my phone",
              detail: "My spaces and tabs come along", setup: true)
     }
 
@@ -188,7 +188,7 @@ struct PhoneBetaRow: View {
                 .frame(width: 28, height: 28) // design: DeviceWell's side, beside the devices
                 .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) { // design: SettingsRow's gap under a title
-                    Text("Yab for your phone")
+                    Text("Another for your phone")
                     Text("iPhone or Android. Your spaces and tabs, end-to-end encrypted.")
                         .font(.callout)
                         .foregroundStyle(.secondary)

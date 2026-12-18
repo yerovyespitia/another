@@ -238,7 +238,7 @@ final class BoostAPI {
             try BoostAI.shared.charge(package)
             guard let task = Agents.shared.task(prompt, context: [.page(tab)], on: nil, in: browser) else { throw BoostPackage.Invalid("An agent is not connected.") }
             task.boostOrigin = id; return ["session": task.id]
-        default: throw BoostPackage.Invalid("Unsupported Yab API: \(method)")
+        default: throw BoostPackage.Invalid("Unsupported Another API: \(method)")
         }
     }
 }

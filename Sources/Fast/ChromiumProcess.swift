@@ -157,7 +157,7 @@ final class ChromiumProcess {
             // Refused this launch: a helper would only fail closed on EOF and
             // be started again for the waiting tabs. Start none until relaunch.
             if let refused = ChromiumSafeStorage.launch.refused {
-                throw YabCoreError.transport("Yab Safe Storage unavailable (\(refused.status))")
+                throw YabCoreError.transport("Another Safe Storage unavailable (\(refused.status))")
             }
             let path = URL(fileURLWithPath: socket).deletingLastPathComponent().appendingPathComponent("key.sock").path
             guard let helper = child.executableURL else { throw YabCoreError.transport("YabCore executable is missing") }

@@ -214,7 +214,7 @@ struct GeminiRunnerTests {
     @Test func toolRunAcceptsOnlyYabsTools() throws {
         var stream = GeminiStream(yabTools: true)
         _ = try stream.prompt("open the page")
-        guard case .initialized = try Self.initialize(&stream, tools: [Self.yabTool]).first else { Issue.record("Yab tool refused"); return }
+        guard case .initialized = try Self.initialize(&stream, tools: [Self.yabTool]).first else { Issue.record("Another tool refused"); return }
         let events = stream.receive(try Self.line(["event": "step_update", "step_update": ["conversation_id": "G1", "step_index": 1,
             "state": "DONE", "step_type": "tool", "tool_name": "write_to_file"]]))
         guard case .failed = events.first else { Issue.record("Native tool step accepted"); return }
@@ -307,7 +307,7 @@ struct GeminiRunnerTests {
                        mcpArgs: [String]? = nil, workspace: String = "workspace") -> GeminiRunner.Configuration {
         GeminiRunner.Configuration(binary: binary, profile: root.appendingPathComponent("profile"),
             workspace: root.appendingPathComponent(workspace), model: model, conversation: conversation,
-            command: "/yab", mcpArgs: mcpArgs, brief: "Answer in Yab.",
+            command: "/yab", mcpArgs: mcpArgs, brief: "Answer in Another.",
             environment: inherited ?? ["PATH": "/usr/bin:/bin", "HOME": ProcessInfo.processInfo.environment["HOME"] ?? NSHomeDirectory(), "GEMINI_API_KEY": "fixture-do-not-use", "AGY_ADC_AUTH": "true",
                           "ANTIGRAVITY_GEMINI_DIR": "/foreign/config", "GOOGLE_GEMINI_BASE_URL": "https://invalid.example"])
     }
@@ -530,7 +530,7 @@ struct GeminiRunnerTests {
         #expect(try Self.gate(home, ["name": "mcp_\(Mcp.name)_open", "args": [:]]) == "allow")
         let agent = try String(contentsOf: home.appendingPathComponent(".gemini/config/agents/yab.md"), encoding: .utf8)
         #expect(agent.contains("tools: []") && agent.contains("subagent: false") && agent.contains("commandExecutionPolicy: off"))
-        #expect(agent.contains("Answer in Yab."))
+        #expect(agent.contains("Answer in Another."))
         #expect(agent.contains("inheritMcp: false"))
         #expect(config.arguments.contains("--agent") && !config.arguments.contains("--dangerously-skip-permissions"))
         #expect(config.arguments[config.arguments.firstIndex(of: "--agent")! + 1] == GeminiSupport.agentName)
@@ -560,7 +560,7 @@ struct GeminiRunnerTests {
         let args = ["mcp", "--socket", "/s", "--session", "S1", "--inner"]
         let task = GeminiRunner.Configuration(binary: "/not-launched", profile: root.appendingPathComponent("profile"),
             workspace: root.appendingPathComponent("task"), model: "gemini-fixture", conversation: nil,
-            command: "/yab", mcpArgs: args, brief: "Work in Yab's tabs.", environment: ["PATH": "/usr/bin"])
+            command: "/yab", mcpArgs: args, brief: "Work in Another's tabs.", environment: ["PATH": "/usr/bin"])
         let prepared = try task.prepare()
         #expect(task.arguments[task.arguments.firstIndex(of: "--agent")! + 1] == GeminiSupport.toolAgentName)
         // Two chats at once never undo each other's profile.
@@ -576,11 +576,11 @@ struct GeminiRunnerTests {
         let agent = try String(contentsOf: prepared.cwd.appendingPathComponent(".agents/agents/\(GeminiSupport.toolAgentName).md"), encoding: .utf8)
         #expect(agent.contains("name: \(GeminiSupport.toolAgentName)") && agent.contains("tools: []"))
         #expect(agent.contains("inheritMcp: true") && !agent.contains("  - \(GeminiSupport.dispatcher)"))
-        #expect(agent.contains("subagent: false") && agent.contains("commandExecutionPolicy: off") && agent.contains("Work in Yab's tabs."))
+        #expect(agent.contains("subagent: false") && agent.contains("commandExecutionPolicy: off") && agent.contains("Work in Another's tabs."))
         // Carried on: the same files are fine, anything else is not.
         let resumed = GeminiRunner.Configuration(binary: "/not-launched", profile: root.appendingPathComponent("profile"),
             workspace: root.appendingPathComponent("task"), model: "gemini-fixture", conversation: "G1",
-            command: "/yab", mcpArgs: args, brief: "Work in Yab's tabs.", environment: ["PATH": "/usr/bin"])
+            command: "/yab", mcpArgs: args, brief: "Work in Another's tabs.", environment: ["PATH": "/usr/bin"])
         _ = try resumed.prepare()
         try Data("{}".utf8).write(to: prepared.cwd.appendingPathComponent(".agents/hooks.json"))
         #expect(throws: GeminiStream.Failure.self) { try resumed.prepare() }
@@ -595,7 +595,7 @@ struct GeminiRunnerTests {
         let events = stream.receive(try Self.line(["event": "step_update", "step_update": ["conversation_id": "G1", "step_index": 1,
             "state": "ACTIVE", "step_type": "tool", "tool_name": GeminiSupport.dispatcher,
             "tool_info": ["parameters": ["ServerName": Mcp.name, "ToolName": "open", "Arguments": "{\"url\":\"https://example.com\"}"]]]]))
-        guard case .step(let item) = events.first else { Issue.record("Yab's call refused: \(events)"); return }
+        guard case .step(let item) = events.first else { Issue.record("Another's call refused: \(events)"); return }
         #expect(item.name == "open" && item.detail.contains("example.com") && item.state == .running)
         // Its later update may leave the arguments out.
         let done = stream.receive(try Self.line(["event": "step_update", "step_update": ["conversation_id": "G1", "step_index": 1,

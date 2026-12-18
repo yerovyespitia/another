@@ -333,7 +333,7 @@ public enum AssistantWallet {
     /// A `card` record's fields: the number and code sealed, what can be
     /// said of it in the clear.
     public static func card(id: String, number: String, csc: String, name: String, month: Int, year: Int,
-                            seal: Seal, source: String = "Yab for iPhone") throws -> [String: Value] {
+                            seal: Seal, source: String = "Another for iPhone") throws -> [String: Value] {
         let digits = number.filter(\.isNumber), code = csc.filter(\.isNumber)
         guard luhn(digits), (1...12).contains(month), year >= 2000, UUID(uuidString: id) != nil else {
             throw AssistantApprovalRecords.Failure.invalid
@@ -355,7 +355,7 @@ public enum AssistantWallet {
     /// StreetAddress.
     public static func address(id: String, name: String, street: String, city: String, region: String = "",
                                postal: String, country: String = "", seal: Seal,
-                               source: String = "Yab for iPhone") throws -> [String: Value] {
+                               source: String = "Another for iPhone") throws -> [String: Value] {
         guard UUID(uuidString: id) != nil, !street.trimmingCharacters(in: .whitespaces).isEmpty,
               !city.trimmingCharacters(in: .whitespaces).isEmpty else { throw AssistantApprovalRecords.Failure.invalid }
         let address: [String: String] = ["id": id, "name": name, "organization": "", "street": street, "city": city,

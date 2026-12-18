@@ -23,6 +23,6 @@ struct ProviderConsentRegressionTests {
         await setup.look(find: { _ in found }, readStatus: { status }, plans: plans)
         #expect(setup.signedIn["claude"] == true, "The real passive reader must see the synthetic login")
         #expect(!setup.connected("claude"), "No Connect was pressed in this profile")
-        #expect(!setup.canRunTasks(), "A CLI signed in outside Yab must not make task dispatch ready")
+        #expect(!setup.canRunTasks(), "A CLI signed in outside Another must not make task dispatch ready")
     }
 }

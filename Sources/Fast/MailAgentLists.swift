@@ -338,22 +338,22 @@ extension MailAgent {
         let address = (request["address"] as? String ?? "").trimmingCharacters(in: .whitespaces).lowercased()
         guard MailDesk.address(address) else { return ["error": "add needs the address to connect, as the user said it"] }
         if center.accounts.contains(address), center.status[address]?.signedOut != true {
-            return ["text": "\(address) is in Yab's mail already."]
+            return ["text": "\(address) is in Another's mail already."]
         }
         let found: MailFinding.Found = center.accounts.contains(address) && MailCenter.kind(of: address) == .gmail
             ? .gmail : await MailFinding.find(address)
         switch found {
         case .gmail:
             if let problem = center.gmailConnectionProblem(expectedAccount: address) { return ["error": problem] }
-            guard MailClient.configured != nil else { return ["error": "this build of Yab has no Google client for Mail"] }
+            guard MailClient.configured != nil else { return ["error": "this build of Another has no Google client for Mail"] }
             guard !center.connecting else { return ["error": "another Gmail connection is under way: the person finishes or closes it first"] }
             browser.prefs.usesMail = true
             guard center.connect(in: browser, hint: address, outside: true, expectedAccount: address) else {
                 return ["error": "Gmail wasn’t connected"]
             }
-            return ["text": "Google's sign-in opened in the person's other browser for \(address): they choose the account and allow Yab there (you can't, and never type their password). It is in once they have; mail_accounts says so, and its mail keeps coming in after. Tell them in a line."]
+            return ["text": "Google's sign-in opened in the person's other browser for \(address): they choose the account and allow Another there (you can't, and never type their password). It is in once they have; mail_accounts says so, and its mail keeps coming in after. Tell them in a line."]
         case .microsoft:
-            return ["error": "Outlook and other Microsoft accounts can't be added to Yab yet; say so"]
+            return ["error": "Outlook and other Microsoft accounts can't be added to Another yet; say so"]
         case .none:
             return ["error": "\(address) isn't an address mail can be set up for"]
         case .imap(let setup, let provider):
@@ -368,7 +368,7 @@ extension MailAgent {
             }
             await MainActor.run { SettingsWindow.shared.show(.mail, for: browser) }
             let page = provider.map { $0.appPasswordPage.isEmpty ? "" : " Its app passwords are made at \($0.appPasswordPage)." } ?? ""
-            return ["text": "\(address) (\(provider?.name ?? setup.imapHost)) takes a password only the person types: Settings › Mail is open; they choose Add Account, then the provider, and put an app password in Yab's own field.\(page) Never ask for it in the chat."]
+            return ["text": "\(address) (\(provider?.name ?? setup.imapHost)) takes a password only the person types: Settings › Mail is open; they choose Add Account, then the provider, and put an app password in Another's own field.\(page) Never ask for it in the chat."]
         }
     }
 
@@ -376,7 +376,7 @@ extension MailAgent {
     static func accountsSaid(_ center: MailCenter, now: Date = Date()) -> String {
         let accounts = center.accounts.sorted()
         guard !accounts.isEmpty else {
-            return "No mail account in Yab yet. mail_accounts add connects one the user names (Gmail and Google Workspace with an app password; iCloud, Zoho, Yahoo, Fastmail and other IMAP accounts while Settings › Experimental › Mail is on)."
+            return "No mail account in Another yet. mail_accounts add connects one the user names (Gmail and Google Workspace with an app password; iCloud, Zoho, Yahoo, Fastmail and other IMAP accounts while Settings › Experimental › Mail is on)."
         }
         let lines = accounts.map { account -> String in
             let kind = MailCenter.kind(of: account) == .gmail ? "Gmail" : MailServerSetup.kept(account, in: Store.settings).flatMap { MailKnownProviders.by(id: $0.provider)?.name } ?? "IMAP"

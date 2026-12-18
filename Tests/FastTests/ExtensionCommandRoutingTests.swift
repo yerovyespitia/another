@@ -141,7 +141,7 @@ struct ExtensionCommandRoutingTests {
         #expect(fixture.owner.commandGroups().first?.commands.first { $0.command == command.id }?.keys == nil)
         #expect(fixture.owner.tipFacts[fixture.id]?.keys.isEmpty == true)
         guard case .taken(let words, _) = Keymap.shared.clash(key, for: nil, command: command) else {
-            Issue.record("The existing extension recorder must identify Yab's owner")
+            Issue.record("The existing extension recorder must identify Another's owner")
             return
         }
         #expect(words.contains("Tabs in a sidebar"))

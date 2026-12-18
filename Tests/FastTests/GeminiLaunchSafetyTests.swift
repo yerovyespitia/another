@@ -7,7 +7,7 @@ import Testing
 struct GeminiLaunchSafetyTests {
     @Test func keychainLinkAndExistingProfilePathsSurviveTheMigration() throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        let login = root.appendingPathComponent("login-home"), profile = root.appendingPathComponent("Yab Gemini")
+        let login = root.appendingPathComponent("login-home"), profile = root.appendingPathComponent("Another Gemini")
         try FileManager.default.createDirectory(at: login.appendingPathComponent("Library/Keychains"), withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
         let env = GeminiSupport.environment(["HOME": login.path, "PATH": "/usr/bin:/bin",
@@ -132,7 +132,7 @@ struct GeminiLaunchSafetyTests {
     @Test(arguments: ["view_file", "read_url_content", "write_to_file"])
     func deniedNativeToolDoesNotKillTheBrowserRun(tool: String) throws {
         var stream = GeminiStream(yabTools: true)
-        _ = try stream.prompt("Read this page through Yab")
+        _ = try stream.prompt("Read this page through Another")
         _ = try GeminiRunnerTests.initialize(&stream)
         func step(_ state: String, info: [String: Any]) throws -> Data {
             try GeminiRunnerTests.line(["event": "step_update", "step_update": ["conversation_id": "G1",
@@ -140,8 +140,8 @@ struct GeminiLaunchSafetyTests {
         }
         _ = stream.receive(try step("ACTIVE", info: [:]))
         #expect(!stream.broken)
-        stream.diagnostic("Tool \(tool) auto-denied by Yab's pre-tool hook.")
-        _ = stream.receive(try step("DONE", info: ["error": ["type": "permission_denied", "message": "Yab gives Gemini only its own browser tools."]]))
+        stream.diagnostic("Tool \(tool) auto-denied by Another's pre-tool hook.")
+        _ = stream.receive(try step("DONE", info: ["error": ["type": "permission_denied", "message": "Another gives Gemini only its own browser tools."]]))
         #expect(!stream.broken)
         #expect(try GeminiRunnerTests.result(&stream)?.succeeded == true)
         #expect(stream.end(code: 0).isEmpty)
@@ -149,11 +149,11 @@ struct GeminiLaunchSafetyTests {
 
     @Test func nativeRecoveryCannotHideAnotherPermissionFailure() throws {
         var stream = GeminiStream(yabTools: true)
-        _ = try stream.prompt("Read this page through Yab")
+        _ = try stream.prompt("Read this page through Another")
         _ = try GeminiRunnerTests.initialize(&stream)
         _ = stream.receive(try GeminiRunnerTests.line(["event": "step_update", "step_update": ["conversation_id": "G1",
             "step_index": 1, "state": "DONE", "step_type": "tool", "tool_name": "view_file",
-            "tool_info": ["error": ["type": "permission_denied", "message": "Yab gives Gemini only its own browser tools."]]]]))
+            "tool_info": ["error": ["type": "permission_denied", "message": "Another gives Gemini only its own browser tools."]]]]))
         stream.diagnostic("view_file auto-denied\nYab MCP tool auto-denied\n")
         #expect(try GeminiRunnerTests.result(&stream)?.succeeded == false)
     }

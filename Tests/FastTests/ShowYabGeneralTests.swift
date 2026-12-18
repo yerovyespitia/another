@@ -4,7 +4,7 @@ import Testing
 
 @MainActor @Suite(.serialized)
 struct ShowYabGeneralTests {
-    private let queries = ["show yab", "show", "bring", "global shortcut", "hotkey"]
+    private let queries = ["show another", "show yab", "show", "bring", "global shortcut", "hotkey"]
 
     @Test func bothSearchesFindTheGeneralRow() throws {
         let item = try #require(SettingsItem.all.first { $0.id == "show-yab" })
@@ -52,7 +52,7 @@ struct ShowYabGeneralTests {
             let offer = try #require(browser.offers.first { $0.kind == .setting(.general) }, "\(words)")
             #expect(offer.settingAnchor == "show-yab")
             #expect(offer.id == "set:general")
-            #expect(!browser.offers.contains { if case .command = $0.kind { return $0.key == "Show Yab" }; return false })
+            #expect(!browser.offers.contains { if case .command = $0.kind { return $0.key == "Show Another" }; return false })
             let web = [Suggestion(key: words + " mac", title: "", url: nil, kind: .suggested)]
             let merged = SearchSuggestions.merge(web, into: browser.offers, lead: browser.query.lead)
             #expect(merged.list.contains(offer), "After web suggestions: \(words)")

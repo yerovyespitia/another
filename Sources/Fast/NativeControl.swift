@@ -100,7 +100,7 @@ final class NativeControl {
                 let descriptors = NativeActions.descriptors.filter { query.isEmpty || "\($0["id"] ?? "") \($0["title"] ?? "")".lowercased().contains(query) }
                 answer(["catalogVersion": NativeActions.version, "actions": descriptors, "canWrite": Self.writable(session)])
             case "agent-native-apply":
-                guard Self.writable(session) else { throw NativeFailure("read_only", "This task may read native state but cannot change Yab") }
+                guard Self.writable(session) else { throw NativeFailure("read_only", "This task may read native state but cannot change Another") }
                 answer(try apply(request, browser: browser, session: session))
             case "agent-native-operation":
                 let operation = request["operationId"] as? String ?? ""
@@ -643,9 +643,9 @@ final class NativeControl {
                     result["putDown"] = closing.rested.count
                     result["message"] = (closing.closed.isEmpty ? "" : "Closed \(Self.tabCount(closing.closed.count)). ")
                         + (closing.rested.isEmpty ? "" : "Put \(Self.tabCount(closing.rested.count)) pinned or kept to sleep; they stay in the sidebar, as ⌘W leaves them. ")
-                        + "Answer in plain words, like “Closed 9 YouTube tabs.”, with no list of them and no mention of Undo: Yab's corner notice carries it."
+                        + "Answer in plain words, like “Closed 9 YouTube tabs.”, with no list of them and no mention of Undo: Another's corner notice carries it."
                 }
-                if action == "mail.disconnect" { result["remoteRevocation"] = "requested_unverified"; result["message"] = "The account was removed from Yab. Google's access revocation was requested separately." }
+                if action == "mail.disconnect" { result["remoteRevocation"] = "requested_unverified"; result["message"] = "The account was removed from Another. Google's access revocation was requested separately." }
                 try changes.update(receipt.id, status: "verified", result: result, after: after, version: undoable ? changes.version(resource, after) : nil)
                 if action == "tabs.close" {
                     // Pins and kept tabs put down, as ⌘W puts them, say
@@ -684,7 +684,7 @@ final class NativeControl {
                 finishFailure(receipt, failure)
                 return changes.receipt(receipt.id, session: session.id)?.result?.any as? [String: Any] ?? failure.reply
             }
-            let result: [String: Any] = ["status": "needs_user", "operationId": receipt.id, "message": "Confirm this action in Yab", "action": action, "target": target]
+            let result: [String: Any] = ["status": "needs_user", "operationId": receipt.id, "message": "Confirm this action in Another", "action": action, "target": target]
             try changes.update(receipt.id, status: "needs_user", result: result)
             pending[receipt.id] = execute
             let detail = confirmationDetail(action, target: target, arguments: arguments, browser: browser)
@@ -778,10 +778,10 @@ final class NativeControl {
     }
 
     private func confirmationDetail(_ action: String, target: String, arguments: [String: NativeValue], browser: Browser) -> String {
-        if action == "mail.disconnect" { return "Disconnect \(target), request revocation of Yab's Google access and remove its local mail and draft files. Calendar may also require sign-in again. Mail at Gmail stays." }
+        if action == "mail.disconnect" { return "Disconnect \(target), request revocation of Another's Google access and remove its local mail and draft files. Calendar may also require sign-in again. Mail at Gmail stays." }
         if action == "mail.connect" || action == "mail.reconnect" {
             return "Connect \(string(arguments["email"]) ?? (target == "app" ? "a Gmail account" : target)). Choose the account and grant access yourself in the sign-in window."
-                + (MailClient.underReview ? " Google may warn that Yab Mail has not been verified." : "")
+                + (MailClient.underReview ? " Google may warn that Another Mail has not been verified." : "")
         }
         if action == "space.delete", let space = try? space(target, browser: browser) { return "Delete \(space.name), its tabs and any separate sign-ins. This cannot be undone." }
         if action == "tabs.move", let destination = try? space(target, browser: browser) {
@@ -793,7 +793,7 @@ final class NativeControl {
         if action == "live.add", let source = string(arguments["source"]).flatMap(LiveSource.of) {
             return "Add a live folder of \(source.title) in “\(browser.space.name)”. It reads the site with this space's sign-ins."
         }
-        if action == "mail.set_read_statuses" { return "Put a tiny picture in mail sent from \(target), so Yab can tell when it was opened. Some mail apps send such mail to spam." }
+        if action == "mail.set_read_statuses" { return "Put a tiny picture in mail sent from \(target), so Another can tell when it was opened. Some mail apps send such mail to spam." }
         if action == "live.follow_repo" { return "Follow \(LiveFolders.repo(string(arguments["repository"]) ?? "") ?? "the repository")'s open pull requests in a live folder of its own." }
         if action == "live.stop", let nest = try? liveNest(target, browser: browser) {
             return "Stop updating “\(nest.name)”. Its tabs stay in \(browser.space.name), as a plain folder."
@@ -820,7 +820,7 @@ final class NativeControl {
             if action == "tabs.rename" { return "Rename “\(tab.label)” to “\(string(arguments["name"]) ?? "")”. An empty name restores the page's title." }
             if action == "site.set_zoom", case .number(let zoom) = arguments["value"] { return "Set the site in “\(tab.label)” to \(Int(zoom * 100))% zoom." }
         }
-        return "Apply this change in Yab."
+        return "Apply this change in Another."
     }
 
     private func mutate(_ action: String, target: String, arguments: [String: NativeValue], browser: Browser, operation: String) throws {
@@ -1257,7 +1257,7 @@ final class NativeControl {
             arguments = ["site": .string(String(receipt.resource[receipt.resource.index(after: colon)...]))]
         } else { arguments = [:] }
         let current = try snapshot(action: receipt.action, target: receipt.target, arguments: arguments, browser: browser).1
-        guard changes.canUndo(receipt, current: current), current == after else { throw NativeFailure("conflict", "This object changed after the task, or Yab restarted. Your later changes are preserved") }
+        guard changes.canUndo(receipt, current: current), current == after else { throw NativeFailure("conflict", "This object changed after the task, or Another restarted. Your later changes are preserved") }
         if let setting = NativeSetting.all.first(where: { "settings.set." + $0.id == receipt.action && $0.scope == "application" }) { try setting.write(browser.prefs, receipt.before) }
         else {
             switch receipt.action {

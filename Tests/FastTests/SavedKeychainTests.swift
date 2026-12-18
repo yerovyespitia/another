@@ -99,10 +99,10 @@ struct SavedKeychainTests {
             ("dev.serafim.fast.agent-key", "account-id"),
             ("dev.serafim.fast.openrouter", "field-requests"),
             ("dev.serafim.fast.openrouter", "key.second"),
-            ("Yab · assistants", "secret"), ("Yab · assistants", "token"),
-            ("Yab · sync", "key"), ("Yab · sync", "token"),
-            ("Yab Invites", "installation"), ("Yab · web push", "state"),
-            ("Yab · context provenance · test", "journal-v1"),
+            ("Another · assistants", "secret"), ("Another · assistants", "token"),
+            ("Another · sync", "key"), ("Another · sync", "token"),
+            ("Another Invites", "installation"), ("Another · web push", "state"),
+            ("Another · context provenance · test", "journal-v1"),
         ]
         for (service, account) in identities {
             let query = query(service, account)

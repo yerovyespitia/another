@@ -11,7 +11,7 @@ import Testing
     private func context() throws -> JSContext {
         let script = ExtensionShims.script
         let start = try #require(script.range(of: "  // A content script WebKit put into a page that was already open when"))
-        let end = try #require(script.range(of: "  // Yab's own words in an extension's storage", range: start.upperBound..<script.endIndex))
+        let end = try #require(script.range(of: "  // Another's own words in an extension's storage", range: start.upperBound..<script.endIndex))
         let context = try #require(JSContext())
         context.evaluateScript("""
         var timers = [], heard = [], made = [];

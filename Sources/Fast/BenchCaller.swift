@@ -64,5 +64,5 @@ enum BenchCaller {
     }
 
     /// What a caller that isn't Yab is told.
-    static let refusal = "Only Yab's own yab command and yab mcp can use Yab's socket."
+    static let refusal = "Only Another's own yab command and yab mcp can use Another's socket."
 }

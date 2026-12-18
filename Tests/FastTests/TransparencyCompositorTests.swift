@@ -24,7 +24,7 @@ struct TransparencyCompositorTests {
         fixture.ignoresMouseEvents = true
         fixture.contentView = TransparencyStripes(frame: NSRect(origin: .zero, size: frame.size))
         let target = window()
-        target.title = "Yab transparency verification"
+        target.title = "Another transparency verification"
         let browser = Browser(windowID: UUID())
         let held = SpacePaint(browser.prefs)
         let backdropMode = browser.prefs.backdrop

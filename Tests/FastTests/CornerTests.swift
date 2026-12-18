@@ -6,7 +6,7 @@ import Testing
 struct CornerTests {
     @Test func countsInTitles() {
         #expect(Counts.fromTitle("(3) Home / X") == 3)
-        #expect(Counts.fromTitle("(12) Discord | #general | Yab") == 12)
+        #expect(Counts.fromTitle("(12) Discord | #general | Another") == 12)
         #expect(Counts.fromTitle("Inbox (12) - anna@example.com - Gmail") == 12)
         #expect(Counts.fromTitle("Inbox (1,204) - anna@example.com - Gmail") == 1204)
         #expect(Counts.fromTitle("Starred (2) - anna@example.com - Gmail") == 2)
@@ -17,7 +17,7 @@ struct CornerTests {
 
     @Test func noCounts() {
         #expect(Counts.fromTitle("Inbox - anna@example.com - Gmail") == nil)
-        #expect(Counts.fromTitle("Slack | general | Yab") == nil)
+        #expect(Counts.fromTitle("Slack | general | Another") == nil)
         #expect(Counts.fromTitle("") == nil)
         // A number in the middle of words is the page's, not a count.
         #expect(Counts.fromTitle("Design review (Q3) notes - Google Docs") == nil)

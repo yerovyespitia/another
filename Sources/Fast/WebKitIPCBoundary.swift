@@ -11,8 +11,8 @@ enum WebKitIPCBoundary {
     static let byteLimit = 8 * 1024 * 1024
     static let scriptLimit = 256
     static let nodeLimit = 32_768
-    static let error = NSError(domain: "Yab.WebKitIPC", code: 1,
-                               userInfo: [NSLocalizedDescriptionKey: "WebKit payload exceeds Yab's IPC safety limit"])
+    static let error = NSError(domain: "Another.WebKitIPC", code: 1,
+                               userInfo: [NSLocalizedDescriptionKey: "WebKit payload exceeds Another's IPC safety limit"])
     private static var installed = false
     typealias Done = @convention(block) (AnyObject?, NSError?) -> Void
 

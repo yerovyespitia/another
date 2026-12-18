@@ -1976,9 +1976,14 @@ final class Tab: ObservableObject, Identifiable, Relaying {
     /// on the main thread (feedback #1039). A tab put to sleep for not
     /// being looked at (`sleep`) is still an open one, as a Chromium browser's
     /// discarded tab is.
-    @ObservationIgnored private(set) var unopened = false {
+    /// Watched: a pin's square and a kept row show whether its page is open.
+    private(set) var unopened = false {
         didSet { if unopened != oldValue { Tab.unopenedChanged.send(self) } }
     }
+    /// A pin or a kept tab with no page open: a saved link, as a bookmark
+    /// is, not a tab. ⌘1 to ⌘9 and the next and previous tab pass it, and
+    /// its mark is drawn faint until it is opened.
+    var shelved: Bool { unopened && (pin != nil || kept) }
     /// A tab put down or opened again, or one put down that became kept
     /// or a pin or stopped being one: what extensions see of it changed.
     static let unopenedChanged = PassthroughSubject<Tab, Never>()

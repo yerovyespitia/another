@@ -79,7 +79,7 @@ struct AskCardTests {
     @Test func snippetSkipsAShortGreeting() {
         #expect(AskContent.snippet("Hi Dane,\nAs promised, meet Ilya.") == "As promised, meet Ilya.")
         #expect(AskContent.snippet("The deck comes Friday.") == "The deck comes Friday.")
-        #expect(AskContent.quoted("Looks for \u{201C}Yab 0.32\u{201D}") == "Yab 0.32")
+        #expect(AskContent.quoted("Looks for \u{201C}Another 0.32\u{201D}") == "Another 0.32")
         #expect(AskContent.quoted("Looks at what needs you") == nil)
     }
 

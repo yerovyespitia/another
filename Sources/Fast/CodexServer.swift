@@ -370,7 +370,7 @@ final class CodexServer {
         case "mcpServer/elicitation/request":
             result = ["action": "decline", "content": NSNull(), "_meta": NSNull()]
         default:
-            line(["id": id, "error": ["code": -32601, "message": "Yab doesn't answer \(method)"]])
+            line(["id": id, "error": ["code": -32601, "message": "Another doesn't answer \(method)"]])
             return
         }
         line(["id": id, "result": result])

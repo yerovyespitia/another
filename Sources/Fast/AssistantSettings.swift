@@ -152,7 +152,7 @@ struct AssistantsPage: View {
             }
             .settingsAnchor("assistants-add")
             if PhoneBeta.waiting {
-                SettingsRow("Approve on your iPhone", detail: "Connect Yab for iPhone through Sync to approve assistant requests remotely.") {
+                SettingsRow("Approve on your iPhone", detail: "Connect Another for iPhone through Sync to approve assistant requests remotely.") {
                     PhoneBetaCode(side: 72)
                 }
                 .settingsAnchor("assistants-iphone")
@@ -165,7 +165,7 @@ struct AssistantsPage: View {
     }
 
     static func message(client: String, nonce: String?) -> String {
-        "Connect Yab as my browser. On your own computer, run `npx -y yab-mcp@latest login --client \(client)\(nonce.map { " --nonce \($0)" } ?? "")`, and show me its eight-character code. Don't ask me for a Yab Sync key or token."
+        "Connect Another as my browser. On your own computer, run `npx -y yab-mcp@latest login --client \(client)\(nonce.map { " --nonce \($0)" } ?? "")`, and show me its eight-character code. Don't ask me for an Another Sync key or token."
     }
 
     private var footer: String {

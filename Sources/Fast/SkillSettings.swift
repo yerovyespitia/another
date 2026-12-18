@@ -524,7 +524,7 @@ private struct SkillPage: View {
                 }
                 .settingsAnchor("skill-duplicate")
             }
-            SettingsRow("Show in Finder", detail: skill.own ? skill.path.deletingLastPathComponent().lastPathComponent + "/SKILL.md" : "Inside Yab") {
+            SettingsRow("Show in Finder", detail: skill.own ? skill.path.deletingLastPathComponent().lastPathComponent + "/SKILL.md" : "Inside Another") {
                 Button("Show in Finder") { shelf.showInFinder(skill) }
                     .settingsButton()
             }

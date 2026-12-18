@@ -83,7 +83,7 @@ struct MailAgentToolsTests {
         let full = AgentCalendar.free([BusyTime(title: "Offsite", start: Self.at("2026-10-20 00:00"), end: Self.at("2026-10-21 00:00"))],
                                       from: now, days: 1, minutes: 60, hours: hours)
         #expect(full.contains("Nothing free"), Comment(rawValue: full))
-        #expect(AgentCalendar.free(nil, from: now, days: 1, minutes: nil).hasPrefix("No calendar Yab can read"))
+        #expect(AgentCalendar.free(nil, from: now, days: 1, minutes: nil).hasPrefix("No calendar Another can read"))
     }
 
     @Test func aGoogleEventInTheCalendarNamesItsEvent() {

@@ -709,7 +709,7 @@ struct SyncAddonsTests {
         let reviewed = StoreCatalog.Reviewed(by: "serenacloud", date: "2026-10-01", commit: "abc1234")
         let listed = String(repeating: "a", count: 64), older = String(repeating: "b", count: 64)
         let listing = StoreCatalog.Item(id: "sponsor-skip", name: "Sponsor skip", intent: "Skip", sites: ["youtube.com"], host: "youtube.com",
-                                        rung: "Page", rights: "", revision: listed, commit: nil, by: "Yab", picks: nil, added: nil, fixed: nil,
+                                        rung: "Page", rights: "", revision: listed, commit: nil, by: "Another", picks: nil, added: nil, fixed: nil,
                                         check: nil, kept: nil, pictures: nil, versions: nil, reviewed: reviewed)
         let site = URL(string: "https://yetanotherbrowser.com/store/catalog.json")
         func check(_ rung: BoostPackage.Rung, _ revision: String, _ listing: StoreCatalog.Item?, origin: URL? = site, fresh: Bool = true) -> SyncAddons.StoreCheck {
@@ -856,7 +856,7 @@ struct SyncAddonsTests {
         record.fields["digest"] = "d2"
         #expect(SyncAddons.signature(record) != before)
         #expect(SyncInstalls.backoff(1) == 60 && SyncInstalls.backoff(2) == 300 && SyncInstalls.backoff(3) == 900 && SyncInstalls.backoff(40) == 3600)
-        #expect(SyncInstalls.State.refused.words == "Couldn't install" && SyncInstalls.State.newer.words == "Needs a newer Yab")
+        #expect(SyncInstalls.State.refused.words == "Couldn't install" && SyncInstalls.State.newer.words == "Needs a newer Another")
         #expect(SyncInstalls.passing(URLError(.notConnectedToInternet)) && SyncInstalls.passing(Crx.Refused.download(503)))
         #expect(SyncInstalls.passing(BoostShare.Busy()) && !SyncInstalls.passing(Crx.Refused.download(404)))
         #expect(!SyncInstalls.passing(SyncInstalls.Refused("not the other Mac's files")) && !SyncInstalls.passing(Crx.Refused.empty))

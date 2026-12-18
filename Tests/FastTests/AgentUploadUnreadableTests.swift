@@ -26,7 +26,7 @@ struct AgentUploadUnreadableTests {
         let pipe = folder.appendingPathComponent("feed.csv").path
         #expect(mkfifo(pipe, 0o644) == 0)
         let piped = try #require(AgentFiles.unreadable(pipe))
-        #expect(piped.hasPrefix("feed.csv isn't a file Yab can upload"))
+        #expect(piped.hasPrefix("feed.csv isn't a file Another can upload"))
 
         let home = FileManager.default.homeDirectoryForCurrentUser.path
         #expect(AgentFiles.privacyFolder(home + "/Documents/a/b.csv") == "your Documents folder")

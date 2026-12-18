@@ -120,14 +120,14 @@ struct MailRichTests {
         <table><tr><td>Tel</td><td>+1&nbsp;555&nbsp;0100</td></tr></table><style>.x{color:red}</style></div>
         """
         let signature = MailSignature(html: html)
-        #expect(signature.text == "Serena Kirkwood\nFounder, 2labs.dev & Yab <https://yetanotherbrowser.com/manual>\nTel +1 555 0100")
-        #expect(signature.shown == "Serena Kirkwood\nFounder, 2labs.dev & Yab\nTel +1 555 0100")
+        #expect(signature.text == "Serena Kirkwood\nFounder, 2labs.dev & Another <https://yetanotherbrowser.com/manual>\nTel +1 555 0100")
+        #expect(signature.shown == "Serena Kirkwood\nFounder, 2labs.dev & Another\nTel +1 555 0100")
         // Bold and a picture: it needs the HTML part to go as it is.
         #expect(signature.marked)
         #expect(!MailSignature(html: "<div>Serena</div><div>2labs.dev</div>").marked)
         #expect(MailSignature(html: "<div><br></div>").isEmpty)
         // As a draft shows it: its words and its picture in their order, the picture at its tag's width.
-        #expect(signature.pieces == [.words("Serena Kirkwood\nFounder, 2labs.dev & Yab"),
+        #expect(signature.pieces == [.words("Serena Kirkwood\nFounder, 2labs.dev & Another"),
                                      .picture(URL(string: "https://ci3.googleusercontent.com/logo.png")!, width: 96, height: nil),
                                      .words("Tel +1 555 0100")])
     }

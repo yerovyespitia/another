@@ -19,7 +19,7 @@ enum NoScreen {
 
     static func leave() -> Never {
         let line = "yab: the browser can't open here, there is no screen to draw on (a sandbox or an ssh login).\n"
-            + "Ask Yab from here with `yab \"task\"`, give an agent its tools with `yab mcp`, or see `yab help`.\n"
+            + "Ask Another from here with `yab \"task\"`, give an agent its tools with `yab mcp`, or see `yab help`.\n"
         fputs(line, stderr)
         exit(69)  // EX_UNAVAILABLE
     }

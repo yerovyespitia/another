@@ -93,9 +93,9 @@ struct DiaTabsFallbackTests {
     @Test func eachTroubleHasItsWordsAndCode() {
         let dia = Chromium.known[0]
         #expect(TabImport.explain(TabImport.Trouble.newer(version: 4), from: dia)
-                == "Couldn't read Dia's tabs: its tab file is in a format this Yab doesn't know yet (version 4)")
+                == "Couldn't read Dia's tabs: its tab file is in a format this Another doesn't know yet (version 4)")
         #expect(TabImport.explain(TabImport.Trouble.newer(version: nil), from: dia)
-                == "Couldn't read Dia's tabs: its tab file is in a format this Yab doesn't know yet")
+                == "Couldn't read Dia's tabs: its tab file is in a format this Another doesn't know yet")
         #expect(TabImport.explain(TabImport.Trouble.damaged, from: dia) == "Couldn't read Dia's tabs: its tab file is damaged")
         #expect(TabImport.explain(TabImport.Trouble.unreadable, from: dia) == "Couldn't read Dia's tabs: its tab file is there but can't be opened")
         #expect(TabImport.explain(CocoaError(.fileReadUnknown), from: dia) == "Couldn't read Dia's tabs")

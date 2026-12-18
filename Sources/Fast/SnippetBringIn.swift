@@ -49,7 +49,7 @@ struct SnippetBringMenu: View {
         if SnippetSuperhuman.offered {
             picks.append(.superhuman)
             lines.append(DropList.Line(title: "Superhuman", picture: SnippetSource.superhuman.picture(),
-                                       note: Agents.preferredName + " reads them in Yab"))
+                                       note: Agents.preferredName + " reads them in Another"))
         }
         picks.append(.raycast)
         lines.append(DropList.Line(title: "Raycast…", picture: SnippetSource.raycast.picture(), note: "The file its Export Snippets saves"))
@@ -129,7 +129,7 @@ struct SnippetSourceRows: View {
                     }
                 }
                 if SnippetSuperhuman.offered {
-                    row(.superhuman, detail: Agents.preferredName + " reads them from Superhuman in Yab") {
+                    row(.superhuman, detail: Agents.preferredName + " reads them from Superhuman in Another") {
                         Button("Bring In") { SnippetSuperhuman.start() }
                             .settingsButton()
                     }
@@ -352,7 +352,7 @@ enum SnippetSuperhuman {
                 SnippetEditing.shared.bring(.superhuman, from: home.host() ?? "Superhuman", found: found)
             }
         } else if answer.contains("\"signin\"") {
-            toaster.pop("Sign in to Superhuman in Yab first", mark: "person.crop.circle.badge.exclamationmark")
+            toaster.pop("Sign in to Superhuman in Another first", mark: "person.crop.circle.badge.exclamationmark")
         } else if session.state == .failed, let said = answer.split(whereSeparator: \.isNewline).first, !said.isEmpty, said.count < 120 {
             // The agent's own words: out of room, not signed in.
             toaster.pop(String(said), mark: "exclamationmark.triangle")
@@ -377,7 +377,7 @@ struct SnippetReadingCard: View {
                     Text("Reading Superhuman’s snippets")
                         .font(CardFrame.title)
                     // Its own words while it has some beyond "… is working".
-                    Text(now.isEmpty || now.hasSuffix(" is working") ? Agents.preferredName + " is opening Superhuman in Yab" : now)
+                    Text(now.isEmpty || now.hasSuffix(" is working") ? Agents.preferredName + " is opening Superhuman in Another" : now)
                         .font(CardFrame.detail)
                         .foregroundStyle(Palette.muted)
                         .lineLimit(1)

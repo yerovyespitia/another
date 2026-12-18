@@ -159,8 +159,8 @@ struct MailComposeTests {
         let forwarded = MailDesk.Message.split("FYI.\n\n" + MailCompose.forwardLine + "\nFrom: Anna\n\nHello")
         #expect(forwarded.own == "FYI.")
         // As Gmail hands a plain mail back, lines ending in \r\n: "On … wrote:" goes behind ••• with the rest.
-        let crlf = MailDesk.Message.split("Reply sent from Yab.\r\n\r\nOn Mon, Oct 5, 2026 at 9:28 AM, serena wrote:\r\n> Demo mail\r\n")
-        #expect(crlf.own == "Reply sent from Yab.")
+        let crlf = MailDesk.Message.split("Reply sent from Another.\r\n\r\nOn Mon, Oct 5, 2026 at 9:28 AM, serena wrote:\r\n> Demo mail\r\n")
+        #expect(crlf.own == "Reply sent from Another.")
         #expect(crlf.quote == "On Mon, Oct 5, 2026 at 9:28 AM, serena wrote:\n> Demo mail")
         // A long one wrapped before "wrote:", as Gmail wraps it.
         let wrapped = MailDesk.Message.split("Sounds good.\n\nOn Mon, Oct 5, 2026 at 9:28 AM Anna Lindqvist <anna@fold.studio>\nwrote:\n> Shall we?")

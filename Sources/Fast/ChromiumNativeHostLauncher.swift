@@ -155,7 +155,7 @@ enum ChromiumNativeHostLauncher {
             }
             return try serve(host: host, origin: arguments[1], watched: watched)
         } catch {
-            FileHandle.standardError.write(Data("Yab could not start the approved native host: \(error.localizedDescription)\n".utf8))
+            FileHandle.standardError.write(Data("Another could not start the approved native host: \(error.localizedDescription)\n".utf8))
             return 69
         }
     }

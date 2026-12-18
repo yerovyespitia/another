@@ -979,7 +979,7 @@ enum MailAgent {
         case "create":
             let name = clean(request["label"] as? String ?? "")
             guard !name.isEmpty else { return ["error": "create needs label: the new label's name"] }
-            guard name.lowercased() != "yab", !name.lowercased().hasPrefix("yab/") else { return ["error": "yab/ names are Yab's own"] }
+            guard name.lowercased() != "yab", !name.lowercased().hasPrefix("yab/") else { return ["error": "yab/ names are Another's own"] }
             guard engines.count == 1, let engine = engines.first else { return ["error": "the person has several mail accounts (\(accounts)): pass account"] }
             if let there = named(engine, name) { return ["text": "\(engine.account) has the label \(there.name) already."] }
             do {
@@ -993,7 +993,7 @@ enum MailAgent {
         case "rename":
             let name = clean(request["label"] as? String ?? ""), to = clean(request["to"] as? String ?? "")
             guard !name.isEmpty, !to.isEmpty else { return ["error": "rename needs label (its name now) and to (the new one)"] }
-            guard to.lowercased() != "yab", !to.lowercased().hasPrefix("yab/") else { return ["error": "yab/ names are Yab's own"] }
+            guard to.lowercased() != "yab", !to.lowercased().hasPrefix("yab/") else { return ["error": "yab/ names are Another's own"] }
             let got = owner(name)
             guard case let (engine, label)? = got.found else { return ["error": got.why] }
             if label.name == to { return ["text": "\(label.name) has that name already."] }

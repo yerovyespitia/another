@@ -193,9 +193,9 @@ struct KeyNumbersTests {
         _ = NSApplication.shared
         let browser = Browser(windowID: UUID())
         defer { browser.letGo() }
-        let tabs = (0..<4).map { n -> Tab in
+        // Open tabs: never put down, so not a saved link.
+        let tabs = (0..<4).map { _ -> Tab in
             let tab = Tab()
-            tab.restore(url: URL(string: "https://row\(n).keynumbers.test/")!, title: "Row \(n)")
             browser.prepare(tab)
             return tab
         }
@@ -210,5 +210,38 @@ struct KeyNumbersTests {
             browser.select(index: n)
             #expect(browser.activeID == tab.id)
         }
+    }
+
+    /// A pin or kept tab whose page is not open is a saved link, as a
+    /// bookmark is: ⌘1 to ⌘9 pass it, and it wears no number.
+    @Test func pinsAndKeptTabsNotOpenAreNotNumbered() {
+        _ = NSApplication.shared
+        let browser = Browser(windowID: UUID())
+        defer { browser.letGo() }
+        let tabs = (0..<5).map { n -> Tab in
+            let tab = Tab()
+            // 1, 3 and 4 come back from a session, not opened since.
+            if [1, 3, 4].contains(n) {
+                tab.restore(url: URL(string: "https://row\(n).keynumbers.test/")!, title: "Row \(n)")
+            }
+            browser.prepare(tab)
+            return tab
+        }
+        tabs[0].pin = "A"
+        tabs[1].pin = "B"
+        tabs[2].kept = true
+        tabs[3].kept = true
+        browser.lay(tabs)
+        #expect(tabs.map(\.shelved) == [false, true, false, true, false])
+        #expect(browser.numberable() == [0, 2, 4])
+        #expect(tabs.map { KeyNumbers.number(of: $0, in: browser) } == [1, nil, 2, nil, 3])
+        browser.select(index: 1)
+        #expect(browser.activeID == tabs[2].id)
+        browser.select(index: 2)
+        #expect(browser.activeID == tabs[4].id)
+        // Clicked, a pin is open, and numbered among the others.
+        browser.select(tabs[1])
+        #expect(!tabs[1].shelved)
+        #expect(browser.numberable() == [0, 1, 2, 4])
     }
 }

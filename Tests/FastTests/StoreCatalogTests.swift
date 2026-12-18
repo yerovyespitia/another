@@ -7,7 +7,7 @@ struct StoreCatalogTests {
     private func item(_ check: StoreCatalog.Check?) -> StoreCatalog.Item {
         StoreCatalog.Item(id: "youtube-no-shorts", name: "Hide Shorts", intent: "Hide YouTube Shorts shelves and Shorts links.",
                           sites: ["www.youtube.com"], host: "youtube.com", rung: "Look", rights: "Change how youtube.com looks. No code runs.",
-                          revision: nil, commit: nil, by: "Yab", picks: true, added: nil, fixed: nil, check: check, kept: nil, pictures: nil, versions: nil, reviewed: nil)
+                          revision: nil, commit: nil, by: "Another", picks: true, added: nil, fixed: nil, check: check, kept: nil, pictures: nil, versions: nil, reviewed: nil)
     }
 
     @Test func readsTheContractsCatalog() throws {

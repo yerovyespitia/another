@@ -465,7 +465,7 @@ struct FullscreenPiPDepartureTests {
         let finished = try await Loaded.until(8) { f.browser.fullscreenDeparture.benchIssued == nil }
         #expect(finished && f.browser.floating == tab.id)
         f.browser.appBack()
-        #expect(f.browser.floating == tab.id, "Another active Yab window does not return to a hidden source")
+        #expect(f.browser.floating == tab.id, "Another active Another window does not return to a hidden source")
         try f.set(tab, onSpace: true, sourceOnSpace: true)
         f.browser.appBack()
         #expect(f.browser.floating == nil)

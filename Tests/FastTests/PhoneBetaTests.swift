@@ -35,7 +35,7 @@ struct PhoneBetaTests {
         #expect(hint.id == PhoneBeta.hintID)
         #expect(hint.setup)
         #expect(hint.url == nil, "a Mac can't open it: Return copies the link")
-        #expect(hint.title == "Put Yab on my phone")
+        #expect(hint.title == "Put Another on my phone")
         #expect(!hint.title.contains("\u{2014}") && !hint.detail.contains("\u{2014}"))
         #expect(PhoneBeta.offered(Suggestion(key: hint.title, title: hint.detail, url: nil, kind: .hint(hint.id))))
         #expect(!PhoneBeta.offered(Suggestion(key: "Get to know me", title: "", url: nil, kind: .hint("setup.memory"))))

@@ -209,7 +209,7 @@ struct SyncQuietTests {
     @Test func theSameStampIsTheSameSetting() {
         // `stamp.info` syncs as its bytes: two Macs holding the same stamp
         // must hold the same bytes, or a refresh sends it round again.
-        let info = MemberStamp.Info(number: 9863, kind: "self", from: "Yab", note: "Glad you came.",
+        let info = MemberStamp.Info(number: 9863, kind: "self", from: "Another", note: "Glad you came.",
                                     at: Date(timeIntervalSince1970: 1_790_000_000.5), owner: "install-a")
         let written = MemberStamp.data(info)
         let keys = written.map(Self.keys) ?? []

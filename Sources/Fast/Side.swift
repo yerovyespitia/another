@@ -3336,7 +3336,19 @@ struct PinSquare: View {
             }
         }
         .frame(width: mate == nil || editing ? markSide : width, height: markSide)
+        // A pin with no page open is a saved link: its mark faint and gray
+        // until it is clicked. An open one has a dot under its mark, as an
+        // app that is running has in the Dock.
+        .opacity(mate == nil && !editing && tab.shelved ? PinOpen.closedOpacity : 1)
+        .saturation(mate == nil && !editing && tab.shelved ? 0 : 1)
         .frame(width: width, height: height)
+        .overlay(alignment: .bottom) {
+            if !editing, mate.map({ !tab.shelved || !$0.shelved }) ?? !tab.shelved {
+                PinOpen(tint: live ? Palette.ink : Palette.muted(on: tone))
+                    .padding(.bottom, max(2, (height - markSide) / 4))
+            }
+        }
+        .animation(Motion.quick, value: tab.shelved)
         // A pinned calendar's next meeting: the pin says it at its mark's
         // corner, and is the button while it joins (PinMeeting).
         .modifier(PinMeeting(browser: browser, tab: tab, calls: browser.calls, radius: SideBar.corner(scale)))
@@ -3384,6 +3396,22 @@ struct PinSquare: View {
         // when it changes, the gray lands at once.
         .animation(nil, value: live)
         .transition(.scale(scale: 0.8).combined(with: .opacity))
+    }
+}
+
+/// The dot under an open pin's mark: its page is up, as a running app's
+/// dot in the Dock. A pin without it is only a saved link (`Tab.shelved`).
+struct PinOpen: View {
+    let tint: Color
+    /// How faint a pin's mark is with no page open.
+    static let closedOpacity: CGFloat = 0.4
+    static let side: CGFloat = 4 // design: the Dock's running dot at a pin's size
+
+    var body: some View {
+        Circle()
+            .fill(tint)
+            .frame(width: Self.side, height: Self.side)
+            .accessibilityHidden(true)
     }
 }
 
@@ -3827,7 +3855,9 @@ struct SideRow: View {
                             } else {
                                 // Its number while ⌘ is held, as a pin's (KeyNumbers).
                                 PinNumber(browser: browser, tab: tab, size: SideBar.mark * 12 / 16, tint: color) {
-                                    Mark(icon: tab.displayIcon, letter: tab.monogram, size: SideBar.mark)
+                                    // Kept with no page open: a saved link, faint.
+                                    Mark(icon: tab.displayIcon, letter: tab.monogram, size: SideBar.mark, dim: tab.shelved)
+                                        .saturation(tab.shelved ? 0 : 1)
                                 }
                                 .frame(width: SideBar.mark, height: SideBar.mark)
                             }

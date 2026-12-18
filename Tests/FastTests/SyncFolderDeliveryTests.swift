@@ -48,7 +48,7 @@ struct SyncFolderDeliveryTests {
         }
         // Mac A: four spaces of kept tabs in folders, two of them nested.
         let reading = Folder(name: "Reading"), docs = Folder(name: "Docs")
-        let projects = Folder(name: "Projects"), yab = Folder(name: "Yab")
+        let projects = Folder(name: "Projects"), yab = Folder(name: "Another")
         let papers = Folder(name: "Papers"), ml = Folder(name: "ML")
         let wallets = Folder(name: "Wallets")
         let work = [Self.kept("w1", in: reading), Self.kept("w2", in: reading), Self.kept("w3", in: docs), Self.kept("w4")]

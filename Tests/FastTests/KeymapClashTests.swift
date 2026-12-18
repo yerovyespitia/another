@@ -154,7 +154,7 @@ struct KeymapClashTests {
             let saved = NSApp.mainMenu
             let menu = NSMenu(), app = NSMenuItem()
             app.submenu = NSMenu()
-            let hide = NSMenuItem(title: "Hide Yab", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+            let hide = NSMenuItem(title: "Hide Another", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
             app.submenu?.addItem(hide)
             menu.addItem(app)
             NSApp.mainMenu = menu
@@ -165,16 +165,16 @@ struct KeymapClashTests {
             let commandH = Hotkey("h", .command)
             keymap.take(system: [:])
             guard case .refused(let words) = keymap.clash(commandH, for: .duplicate) else {
-                Issue.record("⌘H is Hide Yab's while nobody moved it")
+                Issue.record("⌘H is Hide Another's while nobody moved it")
                 return
             }
             #expect(words == "macOS keeps this one.")
 
             // App Shortcuts gives Hide Yab ⌃⌘H, and AppKit draws it so.
             hide.keyEquivalentModifierMask = [.control, .command]
-            keymap.take(system: ["Hide Yab": "^@h"])
+            keymap.take(system: ["Hide Another": "^@h"])
             if case .refused(let words) = keymap.clash(commandH, for: .duplicate) {
-                Issue.record("⌘H refused after Hide Yab moved: \(words)")
+                Issue.record("⌘H refused after Hide Another moved: \(words)")
             }
             // A choice of ⌘H is kept, not dropped as macOS's. (Not through
             // `set`: it reads this Mac's own App Shortcuts again.)
@@ -184,7 +184,7 @@ struct KeymapClashTests {
 
             // Given ⌘H back, Hide Yab has it again and the action does not.
             hide.keyEquivalentModifierMask = .command
-            keymap.take(system: ["Hide Yab": "@h"])
+            keymap.take(system: ["Hide Another": "@h"])
             #expect(!Keymap.valid(commandH, for: .duplicate))
             #expect(Keymap.resolved(chosen: chose)[.duplicate] != commandH)
         }

@@ -8,8 +8,8 @@ import WebKit
 @MainActor
 @Suite(.serialized, .timeLimit(.minutes(1)))
 struct AgentMemoryStopTests {
-    private static let stopped = "This page kept taking more memory, so Yab stopped it"
-    private static let notice = "The page grew to 2.0 GB of memory again after Yab loaded it again, so Yab stopped it. Don't open it again in this task; tell the user this page uses too much memory."
+    private static let stopped = "This page kept taking more memory, so Another stopped it"
+    private static let notice = "The page grew to 2.0 GB of memory again after Another loaded it again, so Another stopped it. Don't open it again in this task; tell the user this page uses too much memory."
 
     @MainActor private final class World {
         let browser = Browser(windowID: UUID())
@@ -114,7 +114,7 @@ struct AgentMemoryStopTests {
     @Test func aReloadNoticeIsIncludedWhenAToolFails() async {
         let world = World(); defer { world.close() }
         world.tab.failure = nil
-        let notice = "The page grew to 2.0 GB of memory, so Yab loaded it again at the same address: what you did on it before is gone, read it again."
+        let notice = "The page grew to 2.0 GB of memory, so Another loaded it again at the same address: what you did on it before is gone, read it again."
         StuckWatch.notices[world.tab.id] = notice
         let response = await world.reply("agent-fetch", ["url": "https://elsewhere.example.test/"])
         #expect((response["error"] as? String)?.contains("own site") == true)
@@ -125,7 +125,7 @@ struct AgentMemoryStopTests {
     @Test func aSuccessfulNonSnapshotToolLeavesTheReloadNoticeForTheNextRead() async {
         let world = World(); defer { world.close() }
         world.tab.failure = nil
-        let notice = "Yab loaded this page again to save memory. Read it again."
+        let notice = "Another loaded this page again to save memory. Read it again."
         StuckWatch.notices[world.tab.id] = notice
         let response = await world.reply("agent-downloads")
         #expect(response["error"] == nil)

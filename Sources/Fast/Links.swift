@@ -220,7 +220,7 @@ final class Links: NSObject, NSApplicationDelegate {
     /// The name the bundle gives the app, what the Dock and the menu bar
     /// call it; a bare SwiftPM run has no bundle and is yab.
     static var appName: String {
-        (Bundle.main.infoDictionary?["CFBundleName"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? "Yab"
+        (Bundle.main.infoDictionary?["CFBundleName"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? "Another"
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -780,7 +780,7 @@ final class Links: NSObject, NSApplicationDelegate {
         text.scheme = "mailto"
         text.path = "hello@serafimlabs.io"
         text.queryItems = [
-            URLQueryItem(name: "subject", value: "Yab \(Updater.version) (\(Updater.build)) feedback"),
+            URLQueryItem(name: "subject", value: "Another \(Updater.version) (\(Updater.build)) feedback"),
             URLQueryItem(name: "body", value: "\n\n–\nYab \(Updater.version) (\(Updater.build)) on macOS \(ProcessInfo.processInfo.operatingSystemVersionString)"),
         ]
         guard let url = text.url else { return }

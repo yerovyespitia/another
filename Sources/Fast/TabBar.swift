@@ -2488,9 +2488,6 @@ private struct TabPill: View, Equatable {
                                 } else {
                                     Text(tab.pin ?? tab.monogram)
                                         .font(.system(size: 12, weight: .medium))
-                                        // A pin holding no page is still there and still
-                                        // yours, at full ink: after a launch every pin but
-                                        // the open one sleeps, and faded they read as gone.
                                         .foregroundStyle(color)
                                 }
                             }
@@ -2500,9 +2497,21 @@ private struct TabPill: View, Equatable {
                     }
                 }
                 .frame(width: 16, height: 16)
+                // A pin with no page open is a saved link: faint and gray
+                // until it is clicked; an open one has its dot (PinOpen).
+                .opacity(tab.shelved && !editingPin ? PinOpen.closedOpacity : 1)
+                .saturation(tab.shelved && !editingPin ? 0 : 1)
                 .padding(.horizontal, 7)
                 .padding(.vertical, Density.current.tabPad)
                 .frame(width: span)
+                .overlay(alignment: .bottom) {
+                    if !tab.shelved, !editingPin {
+                        PinOpen(tint: live ? Palette.ink : Palette.muted(on: tone))
+                            .scaleEffect(0.75)
+                            .padding(.bottom, 1)
+                    }
+                }
+                .animation(Motion.quick, value: tab.shelved)
                 // A pinned calendar's next meeting: the pin says it (PinMeeting).
                 .modifier(PinMeeting(browser: browser, tab: tab, calls: browser.calls, radius: Radius.control))
                 // No room in a pin for the sliders: ⌘E's panel and the
@@ -3464,6 +3473,9 @@ struct TabMenu: View {
         Button("Copy Markdown Link", mark: "markdown") { browser.copyMarkdownLink([tab]) }
             .shortcut(.copyMarkdownLink)
             .disabled(tab.isBlank)
+        Button("Add to Reading List", mark: "eyeglasses") { browser.addToReadingList(tab) }
+            .shortcut(.readingList)
+            .disabled(!ReadingList.keepable(tab.address))
         SpaceSend(browser: browser, tabs: [tab])
         // Each iPhone of the account that takes pages (SyncPhone).
         PhoneSend(browser: browser, tab: tab)

@@ -106,7 +106,7 @@ final class AgentFiles {
         // folders, yab's included.
         if path.hasPrefix(home + "/") {
             let inside = path.dropFirst(home.count + 1).split(separator: "/")
-            if inside.contains(where: { $0.hasPrefix(".") }) { return "\(url.lastPathComponent) is in a hidden folder, which Yab never uploads" }
+            if inside.contains(where: { $0.hasPrefix(".") }) { return "\(url.lastPathComponent) is in a hidden folder, which Another never uploads" }
         }
         let barred = ["/Library/Keychains", "/Library/Application Support/Google", "/Library/Application Support/Arc",
                       "/Library/Application Support/Firefox", "/Library/Safari", "/Library/Cookies", "/Library/Messages",
@@ -118,7 +118,7 @@ final class AgentFiles {
         let mails = Store.folder.appendingPathComponent("mail").resolvingSymlinksInPath().path + "/"
         let mailFile = path.hasPrefix(mails) && path.contains(".noindex/files/")
         if !mailFile, barred.contains(where: { path.hasPrefix(home + $0) }) || path.hasPrefix("/private/etc") || path.hasPrefix("/etc/") {
-            return "\(url.lastPathComponent) is somewhere Yab never uploads from"
+            return "\(url.lastPathComponent) is somewhere Another never uploads from"
         }
         let size = (try? FileManager.default.attributesOfItem(atPath: path)[.size] as? Int) ?? 0
         guard size <= 100 << 20 else { return "\(url.lastPathComponent) is over 100 MB" }
@@ -135,7 +135,7 @@ final class AgentFiles {
         let name = (path as NSString).lastPathComponent
         var info = stat()
         guard stat(path, &info) == 0 else { return "\(name) can't be read (\(String(cString: strerror(errno)))). Don't say it was uploaded" }
-        guard info.st_mode & S_IFMT == S_IFREG else { return "\(name) isn't a file Yab can upload (a pipe, a device or a socket)" }
+        guard info.st_mode & S_IFMT == S_IFREG else { return "\(name) isn't a file Another can upload (a pipe, a device or a socket)" }
         let fd = open(path, O_RDONLY | O_NONBLOCK)
         var failure = fd < 0 ? errno : 0
         if fd >= 0 {
@@ -146,7 +146,7 @@ final class AgentFiles {
         switch failure {
         case 0: return nil
         case EPERM:
-            return "macOS doesn't let Yab read \(name) in \(privacyFolder(path)): the user can turn on Yab under System Settings › Privacy & Security › Files and Folders, then upload again. Don't say it was uploaded"
+            return "macOS doesn't let Another read \(name) in \(privacyFolder(path)): the user can turn on Another under System Settings › Privacy & Security › Files and Folders, then upload again. Don't say it was uploaded"
         default:
             return "\(name) can't be read (\(String(cString: strerror(failure)))). Don't say it was uploaded"
         }
@@ -317,7 +317,7 @@ final class AgentFiles {
 
     enum Trouble: Error {
         case access
-        var said: String { "Yab can't read Messages: it needs Full Disk Access (System Settings › Privacy & Security › Full Disk Access). Granting it has macOS quit and reopen Yab: the page the person is on comes back as one of their tabs, so find it again with tabs before carrying on" }
+        var said: String { "Another can't read Messages: it needs Full Disk Access (System Settings › Privacy & Security › Full Disk Access). Granting it has macOS quit and reopen Another: the page the person is on comes back as one of their tabs, so find it again with tabs before carrying on" }
     }
 
     /// Codes in messages that came in the last few minutes, newest first:

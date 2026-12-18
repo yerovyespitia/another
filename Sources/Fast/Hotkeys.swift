@@ -255,6 +255,7 @@ final class Hotkeys: ObservableObject {
         (.copyAddress, ["Copy URL"]),
         (.copyMarkdownLink, ["Copy Markdown Link"]),
         (.bookmark, ["Add This Page"]),
+        (.readingList, ["Add to Reading List"]),
         (.extensions, ["Site Controls", "Extensions"]),
         (.translatePage, PageTranslation.barTitles),
     ]

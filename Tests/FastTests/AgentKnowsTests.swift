@@ -82,7 +82,7 @@ struct AgentKnowsTests {
         #expect(said.components(separatedBy: "Standup").count == 2)
         #expect(said.contains("10:00–10:30  Standup (not said yes to) · call: https://meet.google.com/abc-defg-hij"))
         #expect(said.contains("Nothing."))
-        #expect(AgentCalendar.describe(nil, from: day, days: 1, meetings: []).hasPrefix("No calendar Yab can read"))
+        #expect(AgentCalendar.describe(nil, from: day, days: 1, meetings: []).hasPrefix("No calendar Another can read"))
     }
 
     @MainActor @Test func mailAndSyncSettingsAreActionsAndPrivateOnesAreNot() throws {

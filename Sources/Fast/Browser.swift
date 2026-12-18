@@ -1640,7 +1640,7 @@ final class Browser: NSObject, ObservableObject, Relaying {
             switch filled {
             case .filled:
                 Vault.touch(login)
-                self?.markFilled(tab, from: "Yab")
+                self?.markFilled(tab, from: "Another")
             case .gone: self?.toaster.pop("The sign-in fields are gone", mark: "exclamationmark.triangle")
             case .refused: break
             case .unasked: self?.cantAskToFill()
@@ -2357,12 +2357,9 @@ final class Browser: NSObject, ObservableObject, Relaying {
 
     // MARK: - the bookmarks bar
 
-    /// The bookmarks belong to the window, including while the field asks
-    /// for its first page. Their shortcut must still show the row with no
-    /// active tab. WebKit element fullscreen keeps its geometry intact.
-    var shelfShown: Bool {
-        prefs.bookmarkBar == .always
-    }
+    /// The bookmarks bar is gone: pins are the bookmarks, a saved link
+    /// until clicked (`Tab.shelved`). The row is never shown.
+    var shelfShown: Bool { false }
 
     /// True while the row comes or goes by ⇧⌘B: the page is held at the
     /// size it had and carried, the way it is while the tabs change sides
@@ -3554,7 +3551,7 @@ final class Browser: NSObject, ObservableObject, Relaying {
                 if on { Bench.shared.start(for: self) } else { Bench.shared.stop() }
                 // Getting started's rows, which ask for agents on, as they are now.
                 Hints.shared.refresh()
-                announceSetting(on ? "Agents can use Yab" : "Agents can’t use Yab", mark: "agent.face")
+                announceSetting(on ? "Agents can use Another" : "Agents can’t use Another", mark: "agent.face")
             }
             .store(in: &bag)
 
@@ -5501,7 +5498,10 @@ final class Browser: NSObject, ObservableObject, Relaying {
     private func passed() -> [Bool] {
         let folders = folderBook
         let agents = Agents.shared
-        return Browser.passed(tabs.map { folders.place(of: $0) }, sealed: tabs.map { agents.sealed($0) }, open: { folders.isOpen($0) })
+        let passed = Browser.passed(tabs.map { folders.place(of: $0) }, sealed: tabs.map { agents.sealed($0) }, open: { folders.isOpen($0) })
+        // A pin or kept tab with no page open is a saved link, not a tab
+        // to land on: the one in front is never passed.
+        return zip(tabs, passed).map { tab, passed in passed || (tab.shelved && tab.id != activeID) }
     }
 
     /// Where a step from `here` lands, round the ends, passing every index
@@ -5519,7 +5519,8 @@ final class Browser: NSObject, ObservableObject, Relaying {
     }
 
     /// ⌘1 to ⌘8 by place among the tabs you can reach: tabs under a shut
-    /// folder and sealed tasks are not counted. ⌘9 is the last.
+    /// folder, sealed tasks and pins or kept tabs not open are not
+    /// counted. ⌘9 is the last.
     func select(index: Int) {
         guard let at = Browser.numbered(index, among: numberable(), count: tabs.count) else { return }
         select(tabs[at])
@@ -8699,6 +8700,9 @@ final class Browser: NSObject, ObservableObject, Relaying {
             if actions.indices.contains(acting) { actions[acting].run() }
             return
         }
+        // The start page's empty field: its list is hidden, so ↩ takes
+        // nothing from it, as Safari's empty field.
+        if startPageQuiet { return }
         // A place of the field's own: ↩ its first action, ⌘↩ a copy, ⌥↩
         // the text alone.
         if query.place != nil || emojiWords != nil {
@@ -9779,7 +9783,7 @@ extension Browser: PageDownloadEvents {
             toaster.pop("Can't save in \(name)", mark: "exclamationmark.triangle")
             return
         }
-        toaster.pop("macOS keeps \(name) closed to Yab", mark: "exclamationmark.triangle",
+        toaster.pop("macOS keeps \(name) closed to Another", mark: "exclamationmark.triangle",
                     undo: { DownloadFolder.openSettings() }, act: "Open Settings")
     }
 

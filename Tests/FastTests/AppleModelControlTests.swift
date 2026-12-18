@@ -31,7 +31,7 @@ extension NativeAppleModelTests {
             commands.output = "An explicit command keeps its result"
             commands.command = SelectionCommand(id: "owned", name: "Owned", prompt: "", executor: "agent")
             let menu = SettingsMenu.make(control.menuEntries())
-            #expect(menu.items.map(\.title) == ["Disable in Yab"])
+            #expect(menu.items.map(\.title) == ["Disable in Another"])
             menu.performActionForItem(at: 0)
             #expect(!control.enabled)
             #expect(!FormModel.ready)
@@ -44,7 +44,7 @@ extension NativeAppleModelTests {
             #expect(!settings.bool(forKey: "mail.sense"))
             #expect(settings.string(forKey: "models.commands.cli") == "codex")
             let enabled = SettingsMenu.make(control.menuEntries())
-            #expect(enabled.items.map(\.title) == ["Enable in Yab"])
+            #expect(enabled.items.map(\.title) == ["Enable in Another"])
             enabled.performActionForItem(at: 0)
             #expect(control.enabled)
             #expect(AppleModelAccess.enabled)

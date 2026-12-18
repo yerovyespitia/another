@@ -143,7 +143,7 @@ enum Cli {
             print(usage)
             exit(0)
         case "-V", "--version", "version":
-            print("Yab \(Guide.version)")
+            print("Another \(Guide.version)")
             exit(0)
         case "agent":
             AgentCLI.run(rest)
@@ -257,7 +257,7 @@ enum Cli {
         let socket = Wire.socket(args)
         if args.contains("--stop") {
             let got = Wire.ask(socket, ["do": "app-quit", "force": true])
-            if let error = got["error"] as? String { fail(Wire.running ? error : "Yab isn't running.") }
+            if let error = got["error"] as? String { fail(Wire.running ? error : "Another isn't running.") }
             print("Stopped.")
             exit(0)
         }
@@ -266,15 +266,15 @@ enum Cli {
         var got = Wire.ask(socket, ["do": "app-serve", "nobody": nobody])
         if got["error"] != nil, !Wire.running {
             // Only the default world can be started from here, as Wire.wake does.
-            guard socket == Wire.socket([]) else { fail("Nothing answers at \(socket). Start that Yab first.") }
-            guard Wire.launch(socket, ["--headless", "--serve"] + (nobody ? ["--no-person"] : [])) else { fail("Yab didn't start.") }
+            guard socket == Wire.socket([]) else { fail("Nothing answers at \(socket). Start that Another first.") }
+            guard Wire.launch(socket, ["--headless", "--serve"] + (nobody ? ["--no-person"] : [])) else { fail("Another didn't start.") }
             got = Wire.ask(socket, ["do": "app-status"])
         }
         if let error = got["error"] as? String { fail(error) }
         let pid = got["pid"] as? Int ?? 0
         print(got["hidden"] as? Bool == true
-              ? "Yab is serving agents, hidden (pid \(pid))\(nobody ? ", with nobody to sign in or say yes" : ""). It stays until `\(AgentSetup.command) serve --stop`."
-              : "Yab is open (pid \(pid)), and serves agents as long as it is.")
+              ? "Another is serving agents, hidden (pid \(pid))\(nobody ? ", with nobody to sign in or say yes" : ""). It stays until `\(AgentSetup.command) serve --stop`."
+              : "Another is open (pid \(pid)), and serves agents as long as it is.")
         exit(0)
     }
 
@@ -284,7 +284,7 @@ enum Cli {
     /// is told to ask them.
     private static func bring(_ args: [String]) -> Never {
         guard isatty(STDIN_FILENO) == 1, isatty(STDOUT_FILENO) == 1 else {
-            fail("Ask the user to run `\(AgentSetup.command) import` in a terminal: it brings another browser's sign-ins into Yab.", code: 2)
+            fail("Ask the user to run `\(AgentSetup.command) import` in a terminal: it brings another browser's sign-ins into Another.", code: 2)
         }
         let socket = Wire.socket(args)
         guard let name = unsocketed(args).first else {
@@ -298,7 +298,7 @@ enum Cli {
         let found = Wire.ask(socket, ["do": "app-import", "source": name, "check": true])
         if let error = found["error"] as? String { fail(error) }
         let source = found["source"] as? String ?? name
-        print("Bringing \(source)'s sign-ins into Yab. macOS may ask for \(source)'s key: Always Allow.")
+        print("Bringing \(source)'s sign-ins into Another. macOS may ask for \(source)'s key: Always Allow.")
         let got = Wire.ask(socket, ["do": "app-import", "source": source])
         if let error = got["error"] as? String { fail(error) }
         print("\(got["source"] as? String ?? name): \(got["passwords"] as? Int ?? 0) passwords, \(got["cookies"] as? Int ?? 0) cookies.")
@@ -317,12 +317,12 @@ enum Cli {
             printJSON(said)
             exit(got["error"] == nil ? 0 : 1)
         }
-        if let error = got["error"] as? String { print(error.hasPrefix("Yab isn't running") ? "Yab isn't running." : error); exit(1) }
+        if let error = got["error"] as? String { print(error.hasPrefix("Another isn't running") ? "Another isn't running." : error); exit(1) }
         let pid = got["pid"] as? Int ?? 0
         let working = got["working"] as? Int ?? 0, waiting = got["waiting"] as? Int ?? 0
-        var line = got["lingering"] as? Bool == true ? "Yab is finishing its tasks before it quits (pid \(pid))"
-            : got["serving"] as? Bool == true && got["hidden"] as? Bool == true ? "Yab is serving agents, hidden (pid \(pid))"
-            : got["hidden"] as? Bool == true ? "Yab is running hidden (pid \(pid))" : "Yab is open (pid \(pid))"
+        var line = got["lingering"] as? Bool == true ? "Another is finishing its tasks before it quits (pid \(pid))"
+            : got["serving"] as? Bool == true && got["hidden"] as? Bool == true ? "Another is serving agents, hidden (pid \(pid))"
+            : got["hidden"] as? Bool == true ? "Another is running hidden (pid \(pid))" : "Another is open (pid \(pid))"
         line += working == 0 ? ", nothing running" : ", \(working) task\(working == 1 ? "" : "s") running"
         if waiting > 0 { line += ", \(waiting) waiting for you" }
         if got["nobody"] as? Bool == true { line += ", nobody at this Mac" }
@@ -502,7 +502,7 @@ enum Cli {
             let prompt = rest.joined(separator: " ")
             guard !prompt.isEmpty else { fail("usage: \(AgentSetup.command) every \"weekdays 9:00\" \"what to do\"", code: 2) }
             let got = ask(["do": "agent-routine-add", "when": when, "prompt": prompt])
-            print("Routine \(got["id"] ?? "") set for \(got["when"] ?? when). It runs while Yab is open; what it finds comes to your new tab.")
+            print("Routine \(got["id"] ?? "") set for \(got["when"] ?? when). It runs while Another is open; what it finds comes to your new tab.")
             exit(0)
         }
     }
@@ -568,7 +568,7 @@ enum Cli {
             codex    \(status.codex ? "✓ skill \(AgentSetup.skill), MCP \(AgentSetup.server)" : found.codex == nil ? "not installed" : "-")
             """)
             for trouble in troubles { FileHandle.standardError.write(Data((trouble + "\n").utf8)) }
-            if troubles.isEmpty { print("\nReady. New agent sessions will find Yab; try: \(c) guide") }
+            if troubles.isEmpty { print("\nReady. New agent sessions will find Another; try: \(c) guide") }
             exit(troubles.isEmpty ? 0 : 1)
         }
         dispatchMain()

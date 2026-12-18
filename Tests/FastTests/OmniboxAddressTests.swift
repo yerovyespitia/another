@@ -9,7 +9,7 @@ struct OmniboxAddressTests {
         defer { try? FileManager.default.removeItem(at: Store.file("session-window-\(id.uuidString).json")) }
         browser.query.offers = [
             Suggestion(key: "Analytics · Money · Admin | 2labs", title: "2labs.dev", url: URL(string: "https://2labs.dev/admin/analytics/revenue"), kind: .open),
-            Suggestion(key: "Yab: yet another browser.", title: "localhost", url: URL(string: "http://localhost:4317/measure?mode=fast#results"), kind: .visited),
+            Suggestion(key: "Another: yet another browser.", title: "localhost", url: URL(string: "http://localhost:4317/measure?mode=fast#results"), kind: .visited),
             Suggestion(key: "New document", title: "notion.new", url: URL(string: "https://notion.new"), kind: .quickAction("document"))
         ]
         browser.query.lead = nil
@@ -64,7 +64,7 @@ struct OmniboxAddressTests {
         browser.query.offers = [
             Suggestion(key: "analytics", title: "Search", url: URL(string: "https://example.test/?q=analytics"), kind: .search),
             Suggestion(key: "Analytics · Money · Admin | 2labs", title: "2labs.dev", url: URL(string: "https://2labs.dev/admin/analytics/revenue"), kind: .open),
-            Suggestion(key: "Yab: yet another browser.", title: "localhost", url: URL(string: "http://localhost:4317/measure?mode=fast#results"), kind: .visited)
+            Suggestion(key: "Another: yet another browser.", title: "localhost", url: URL(string: "http://localhost:4317/measure?mode=fast#results"), kind: .visited)
         ]
         browser.query.lead = 0
         #expect(browser.query.current == 0)

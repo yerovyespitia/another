@@ -44,8 +44,8 @@ struct SettingsItem: Identifiable, Hashable {
     }
 
     /// Also offered by General in the command field, as a setting destination.
-    static let showYab = SettingsItem(id: "show-yab", page: .general, title: "Show Yab",
-                                     words: "bring global shortcut hotkey")
+    static let showYab = SettingsItem(id: "show-yab", page: .general, title: "Show Another",
+                                     words: "bring global shortcut hotkey yab")
 
     private static let fixed: [SettingsItem] = [
         SettingsItem(id: "peek-click", page: .tabs, title: "Peek links with", words: "shift option click modifier preview split"),
@@ -136,7 +136,7 @@ struct SettingsItem: Identifiable, Hashable {
                      words: "smart rename downloads downloaded files clear names arc max apple intelligence claude chatgpt"),
 
         // Agents
-        SettingsItem(id: "bench", page: .agents, title: "Let agents use Yab",
+        SettingsItem(id: "bench", page: .agents, title: "Let agents use Another",
                      words: "bench script socket automation testing developer drive"),
         SettingsItem(id: "agents-routines", page: .ai, title: "Routines",
                      words: "schedule every daily weekdays weekly monthly yearly month year recurring cron repeat routine automation add new suggested"),
@@ -152,9 +152,9 @@ struct SettingsItem: Identifiable, Hashable {
                      words: "payment buy purchase checkout order limit threshold money spend card"),
         SettingsItem(id: "agents-asking", page: .agents, title: "Agents ask first",
                      words: "ask auto bypass permission mode confirm approve send pay delete upload sign in my tabs allow full access mac files terminal sandbox shell browser only"),
-        SettingsItem(id: "ai-use", page: .ai, title: "AI in Yab",
+        SettingsItem(id: "ai-use", page: .ai, title: "AI in Another",
                      words: "turn off ai disable ai no ai hide ai off when asked only on apple intelligence model claude chatgpt kill switch"),
-        SettingsItem(id: "dev-agents-allowed", page: .developers, title: "Let agents use Yab",
+        SettingsItem(id: "dev-agents-allowed", page: .developers, title: "Let agents use Another",
                      words: "outside agents claude code codex cli mcp yab command drive yab agents use yab bench"),
         SettingsItem(id: "agents-ask-opens", page: .ai, title: "Default view",
                      words: "asking about a page cmd j command j ask inline line field chat column open task default view"),
@@ -283,11 +283,6 @@ struct SettingsItem: Identifiable, Hashable {
         SettingsItem(id: "page-minimum-font", page: .websites, title: "Minimum font size",
                      words: "small text accessibility readable websites",
                      within: "page-fonts", shown: { _ in false }),
-        SettingsItem(id: "bookmarks-bar", page: .appearance, title: "Bookmarks bar",
-                     words: "bookmarks bar favorites toolbar row top show hide new tab always never"),
-        SettingsItem(id: "bookmarks-style", page: .appearance, title: "Bookmarks show",
-                     words: "bookmarks bar icons only names folders favicons compact titles labels style",
-                     shown: { $0.bookmarkBar == .always }),
         SettingsItem(id: "window", page: .appearance, title: "Window",
                      words: "backdrop background edge to edge card color site's match follow bar "
                          + Backdrop.allCases.map(\.title).joined(separator: " ")),
@@ -415,7 +410,7 @@ struct SettingsItem: Identifiable, Hashable {
                      words: "split summary summaries line claude chatgpt codex ai what matters", shown: { _ in !MailArrival.shows }),
         SettingsItem(id: "mail-pixels", page: .mailReading, title: "Block tracking pixels",
                      words: "tracking pixel privacy images read receipt opened", shown: { _ in !MailArrival.shows }),
-        SettingsItem(id: "mail-pdf-yab", page: .mailReading, title: "Open PDFs from Mail in Yab",
+        SettingsItem(id: "mail-pdf-yab", page: .mailReading, title: "Open PDFs from Mail in Another",
                      words: "pdf attachment file open preview sign fill contract tab", shown: { _ in !MailArrival.shows }),
         SettingsItem(id: "mail-motion", page: .mailReading, title: "Mail animations",
                      words: "animations motion reduce still fly morph transitions fast speed", shown: { _ in !MailArrival.shows }),
@@ -449,11 +444,11 @@ struct SettingsItem: Identifiable, Hashable {
         SettingsItem(id: "snippets-offer", page: .snippets, title: "Offer to keep what you paste often",
                      words: "snippets paste pasted often offer save card"),
         // Passwords
-        SettingsItem(id: "use-yab-passwords", page: .passwords, title: "Use Yab's passwords",
+        SettingsItem(id: "use-yab-passwords", page: .passwords, title: "Use Another's passwords",
                      words: "default password manager built in own keychain fill save turn off"),
         SettingsItem(id: "connect-password-manager", page: .passwords, title: "Connect Password Manager",
                      words: "password manager connect 1password bitwarden nordpass proton pass dashlane lastpass apple passwords icloud extension unlock master password agents sign in"),
-        SettingsItem(id: "your-passwords", page: .passwords, title: "Saved in Yab",
+        SettingsItem(id: "your-passwords", page: .passwords, title: "Saved in Another",
                      words: "keychain touch id see show manage accounts logins"),
         SettingsItem(id: "save-passwords", page: .passwords, title: "Offer to save passwords",
                      words: "remember ask save logins"),
@@ -550,7 +545,7 @@ struct SettingsItem: Identifiable, Hashable {
                      words: "best friend bff charm halves"),
         SettingsItem(id: "best-color", page: .bestFriend, title: "Your half's color",
                      words: "charm half color colour mint lilac sky rose coral lemon indigo"),
-        SettingsItem(id: "best-shares", page: .bestFriend, title: "Let them see when I'm in Yab",
+        SettingsItem(id: "best-shares", page: .bestFriend, title: "Let them see when I'm in Another",
                      words: "presence online open share best friend see"),
         SettingsItem(id: "best-icon", page: .bestFriend, title: "Show it in the icon",
                      words: "charm apart away gap dock icon effect"),

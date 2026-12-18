@@ -331,7 +331,7 @@ struct SyncShapesTests {
     }
 
     @Test func formAnswersGoOneByOneAndMeetAnother() throws {
-        let a = FormAnswers.Said(question: "what are you working on", answer: "Yab", site: "lu.ma", at: Date(timeIntervalSince1970: 100))
+        let a = FormAnswers.Said(question: "what are you working on", answer: "Another", site: "lu.ma", at: Date(timeIntervalSince1970: 100))
         let b = FormAnswers.Said(question: "company", answer: "2labs", site: "lu.ma", at: Date(timeIntervalSince1970: 200), fresh: true)
         let out = SyncShapes.answers([a, b])
         #expect(out.count == 2 && out[b.id]?["fresh"] == .bool(true) && out[a.id]?["fresh"] == .null)

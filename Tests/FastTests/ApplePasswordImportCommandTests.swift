@@ -8,8 +8,8 @@ import Testing
 @Suite(.serialized)
 struct ApplePasswordImportCommandTests {
     private let command = Command.importYabPasswords
-    private let names = ["Import Yab Passwords…", "Import Yab Passwords...", "import passwords",
-                         "import Yab passwords", "import to Apple Passwords", "importpasswords"]
+    private let names = ["Import Another Passwords…", "Import Another Passwords...", "import passwords",
+                         "import Another passwords", "import to Apple Passwords", "importpasswords"]
 
     @Test func routeConstructionIsLazyAndInstancesDoNotShareState() {
         var reads = 0, starts = 0

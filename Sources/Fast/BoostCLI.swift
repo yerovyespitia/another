@@ -37,7 +37,7 @@ enum BoostCLI {
         repeat {
             let result = Wire.ask(socket, request)
             if result["asking"] as? Bool == true {
-                fputs("Waiting for approval in Yab.\n", stderr); Thread.sleep(forTimeInterval: 1); continue
+                fputs("Waiting for approval in Another.\n", stderr); Thread.sleep(forTimeInterval: 1); continue
             }
             print(BoostScript.json(result)); detach(); exit(result["error"] == nil ? 0 : 1)
         } while Date() < deadline

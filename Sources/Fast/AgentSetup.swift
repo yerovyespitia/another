@@ -73,7 +73,7 @@ enum AgentSetup {
     }
 
     /// What a copy that may not install says instead.
-    static let notInstalled = "This copy of Yab isn't an installed app, so it doesn't put itself where agents look."
+    static let notInstalled = "This copy of Another isn't an installed app, so it doesn't put itself where agents look."
 
     static var shim: URL { home.appendingPathComponent(".local/bin/\(command)") }
     static var claudeSkill: URL { home.appendingPathComponent(".claude/skills/\(skill)/SKILL.md") }
@@ -412,7 +412,7 @@ enum AgentSetup {
         _ = await Shell.run(claude, ["mcp", "remove", "--scope", "user", server], env: found.env, permit: permit, localSetup: localSetup)
         let (code, _) = await Shell.run(claude, ["mcp", "add", "--scope", "user", server, "--", executable, "mcp"], env: found.env, permit: permit, localSetup: localSetup)
         guard localSetup?.valid == true || permit?.valid == true else { return ProviderConsent.refusal }
-        guard code == 0 else { return "Claude Code didn't take Yab's tools (claude mcp add failed)." }
+        guard code == 0 else { return "Claude Code didn't take Another's tools (claude mcp add failed)." }
         for name in retiredClaudeServers() {
             _ = await Shell.run(claude, ["mcp", "remove", "--scope", "user", name], env: found.env, permit: permit, localSetup: localSetup)
         }
